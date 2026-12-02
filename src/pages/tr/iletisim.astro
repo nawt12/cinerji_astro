@@ -90,6 +90,8 @@ import WhatsAppButton from "../../components/WhatsAppButton.astro";
             action="https://formspree.io/f/xzernkkk"
             method="POST"
           >
+            <!-- Honeypot field for spam protection -->
+            <input type="hidden" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
             <div>
               <label class="block text-sm font-medium text-gray-300 mb-1">
                 Ad Soyad
