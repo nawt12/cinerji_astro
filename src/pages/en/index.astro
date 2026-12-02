@@ -1,0 +1,141 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import HeroHome from "../../components/HeroHome.astro";
+import CastCarousel from "../../components/CastCarousel.astro";
+import WhatsAppButton from "../../components/WhatsAppButton.astro";
+import { serviceGroups, whyCinerjiCards } from "../../data/index-en";
+---
+
+<BaseLayout frontmatter={{
+  title: "Cinematic Content Production & Agency Services | Cinerji Yapım",
+  description: "Professional cast, management and production agency. Cinema, series, documentary, commercial and promotional film services. Global scale, remote work capability.",
+  lang: "en",
+  pathname: "/en/",
+  locale: "en",
+  image: "/images/hero-poster.jpg",
+  type: "website",
+  breadcrumbs: [
+    { name: "Home", url: "/en/" },
+  ],
+}}>
+  <WhatsAppButton />
+
+  <HeroHome
+    title="We Tell Your Brand Stories with Cinematic Excellence"
+    subtitle="With our professional and dynamic team, we sign successful projects in the media and entertainment industry, making quality our fundamental principle. Global scale, unlimited production capability."
+    ctaText="Explore Our Services"
+    ctaHref="/en/services"
+    secondaryCtaText="Casting"
+    secondaryCtaHref="/en/services/cast"
+  />
+
+  <!-- Services Grid Section -->
+  <section class="py-20 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">Our Services</span>
+        <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">Comprehensive Production Services</h2>
+        <p class="text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
+          Cinema, series, documentary, commercial and promotional film production along with management, casting and organization services.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {serviceGroups.map((group) => (
+          <article class="group relative rounded-xl bg-[#111111] p-6 ring-1 ring-[#272727] transition-all duration-300 hover:shadow-[0_0_40px_-10px_rgba(220,38,38,0.3)] hover:ring-[#dc2626]/50 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-[#dc2626]">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 rounded-lg bg-[#dc2626]/10 flex items-center justify-center text-[#dc2626] group-hover:bg-[#dc2626] group-hover:text-[#050505] transition-colors duration-300" set:html={group.icon}></div>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-lg font-display font-bold text-white group-hover:text-[#dc2626] transition-colors">{group.title}</h3>
+                <p class="mt-1.5 text-sm text-gray-500 line-clamp-2">{group.subtitle}</p>
+                <ul class="mt-4 space-y-3 border-t border-[#272727]/50 pt-4">
+                  {group.items.map((item: { name: string; desc: string; href: string }) => (
+                    <li>
+                      <a
+                        href={item.href}
+                        class="flex items-start gap-3 text-sm text-gray-400 hover:text-white transition-colors duration-200 group relative after:absolute after:inset-0 focus-visible:outline-none"
+                      >
+                        <span class="flex-1 min-w-0">
+                          <span class="font-medium text-white group-hover:text-[#dc2626] transition-colors">{item.name}</span>
+                          <p class="mt-0.5 text-xs text-gray-500 line-clamp-1">{item.desc}</p>
+                        </span>
+                        <svg class="flex-shrink-0 w-4 h-4 text-gray-500 group-hover:text-[#dc2626] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Productions Carousel Section -->
+  <section class="py-20 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Film Carousel -->
+      <CastCarousel
+        title="SUPPORTED CINEMA FILMS"
+        items={[
+          { src: '/images/cast/film/enes_batur_gercek_kahraman.png', alt: 'Enes Batur Gerçek Kahraman' },
+          { src: '/images/cast/film/enes_batur_hayal_gercek.png', alt: 'Enes Batur Hayal Gerçek' },
+          { src: '/images/cast/film/kafalar_karisik.png', alt: 'Kafalar Karışık' },
+          { src: '/images/cast/film/komutan.png', alt: 'Komutan' },
+          { src: '/images/cast/film/kurtlar_vadisi_gladio.png', alt: 'Kurtlar Vadisi Gladio' },
+          { src: '/images/cast/film/seflerin_sefi.png', alt: 'Seflerin Sefi' },
+          { src: '/images/cast/film/yalanci_sevgilim.png', alt: 'Yalancı Sevgilim' },
+        ]}
+      />
+
+      <!-- Series Carousel -->
+      <CastCarousel
+        title="SUPPORTED TV SERIES"
+        items={[
+          { src: '/images/cast/series/ada_masali.png', alt: 'Ada Masalı' },
+          { src: '/images/cast/series/akrep.png', alt: 'Akrep' },
+          { src: '/images/cast/series/alev_alev.png', alt: 'Alev Alev' },
+          { src: '/images/cast/series/arka_sokaklar.png', alt: 'Arka Sokaklar' },
+          { src: '/images/cast/series/aziz.png', alt: 'Aziz' },
+          { src: '/images/cast/series/barbaroslar.png', alt: 'Barbaroslar' },
+          { src: '/images/cast/series/bas_belasi.png', alt: 'Baş Belası' },
+          { src: '/images/cast/series/cukur.png', alt: 'Çukur' },
+          { src: '/images/cast/series/dunya_hali.png', alt: 'Dünya Hali' },
+          { src: '/images/cast/series/gonul_dagi.png', alt: 'Gönül Dağı' },
+          { src: '/images/cast/series/ikimizin_sirri.png', alt: 'İkimizin Sırrı' },
+          { src: '/images/cast/series/Kalk_Gidelim.png', alt: 'Kalk Gidelim' },
+          { src: '/images/cast/series/kalp_yarasi.png', alt: 'Kalp Yarası' },
+          { src: '/images/cast/series/kirmizi_kamyon.png', alt: 'Kırmızı Kamyon' },
+          { src: '/images/cast/series/kirmizi_oda.png', alt: 'Kırmızı Oda' },
+          { src: '/images/cast/series/menajerimi_ara.png', alt: 'Menajerimi Ara' },
+          { src: '/images/cast/series/nobet.png', alt: 'Nöbet' },
+          { src: '/images/cast/series/payitaht_abdulhamit.png', alt: 'Payitaht Abdülhamit' },
+          { src: '/images/cast/series/sadakatsiz-1.png', alt: 'Sadakatsız' },
+          { src: '/images/cast/series/savasci_kilic.png', alt: 'Savaşçı Kılıç' },
+          { src: '/images/cast/series/seksenler.png', alt: 'Seksenler' },
+          { src: '/images/cast/series/sen_cal_kapimi.png', alt: 'Sen Çal Kapımı' },
+          { src: '/images/cast/series/yargi.png', alt: 'Yargı' },
+          { src: '/images/cast/series/yer_gok_ask.png', alt: 'Yer Gök Aşk' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- Why Cinerji? Section -->
+  <section class="py-20 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h3 class="text-2xl font-display font-bold text-white mb-12 text-center">WHY CİNERJİ?</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {whyCinerjiCards.map((card) => (
+          <div class="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-6 hover:border-[#e63946]/50 transition-colors">
+            <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">{card.label}</span>
+            <h4 class="text-lg font-display font-bold text-white mb-3">{card.title}</h4>
+            <p class="text-gray-400 leading-relaxed text-sm">{card.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

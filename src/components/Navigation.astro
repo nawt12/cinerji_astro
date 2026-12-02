@@ -1,0 +1,133 @@
+---
+import NavigationLogo from "./NavigationLogo.astro";
+import NavigationDesktopMenu from "./NavigationDesktopMenu.astro";
+import NavigationMobileMenu from "./NavigationMobileMenu.astro";
+import NavigationLanguageSwitcher from "./NavigationLanguageSwitcher.astro";
+
+const currentPath = new URL(Astro.url).pathname;
+const isEn = currentPath.startsWith("/en");
+
+// TR <-> EN slug mapping
+const trToEn: Record<string, string> = {
+  "/tr/hizmetlerimiz": "/en/services",
+  "/tr/hakkimizda": "/en/about",
+  "/tr/iletisim": "/en/contact",
+  "/tr/hizmetlerimiz/film/sinema": "/en/services/film/cinema",
+  "/tr/hizmetlerimiz/film/dizi": "/en/services/film/series",
+  "/tr/hizmetlerimiz/film/belgesel": "/en/services/film/documentary",
+  "/tr/hizmetlerimiz/film/reklam-filmi": "/en/services/film/commercial",
+  "/tr/hizmetlerimiz/film/tanitim-filmi": "/en/services/film/promo",
+  "/tr/hizmetlerimiz/menajerlik": "/en/services/management",
+  "/tr/hizmetlerimiz/cast": "/en/services/cast",
+  "/tr/hizmetlerimiz/organizasyon": "/en/services/organization",
+  "/tr/portfolio": "/en/portfolio",
+  "/tr/blog": "/en/blog",
+};
+
+const enToTr: Record<string, string> = Object.fromEntries(
+  Object.entries(trToEn).map(([tr, en]) => [en, tr])
+);
+
+const langSwitchHref = () => {
+  if (currentPath === "/") return "/en";
+  if (currentPath === "/en") return "/";
+  if (isEn && enToTr[currentPath]) return enToTr[currentPath];
+  if (!isEn && trToEn[currentPath]) return trToEn[currentPath];
+  return "/";
+};
+
+// Helper to create localized href
+const lh = (tr: string, en: string) => (isEn ? en : tr);
+
+// Mega Menu Data Structure
+interface MegaMenuColumn {
+  title: string;
+  items: Array<{ label: string; href: string; description?: string; featured?: boolean }>;
+}
+
+interface MegaMenuData {
+  columns: MegaMenuColumn[];
+  columnCount: 1 | 2 | 3;
+}
+
+interface NavItem {
+  href: string;
+  label: string;
+  megaMenu?: MegaMenuData;
+}
+
+// Hizmetlerimiz Mega Menu - 3 Columns
+const hizmetlerMegaMenu: MegaMenuData = {
+  columnCount: 3,
+  columns: [
+    {
+      title: isEn ? "Film Production" : "Film Üretimi",
+      items: [
+        { label: isEn ? "Cinema" : "Sinema", href: lh("/tr/hizmetlerimiz/film/sinema", "/en/services/film/cinema"), description: isEn ? "Feature films & co-productions" : "Sinema filmleri & ortak yapım" },
+        { label: isEn ? "Series" : "Dizi", href: lh("/tr/hizmetlerimiz/film/dizi", "/en/services/film/series"), description: isEn ? "TV & digital series" : "TV ve dijital diziler" },
+        { label: isEn ? "Documentary" : "Belgesel", href: lh("/tr/hizmetlerimiz/film/belgesel", "/en/services/film/documentary"), description: isEn ? "Documentary productions" : "Belgesel yapımları" },
+        { label: isEn ? "Commercial Film" : "Reklam Filmi", href: lh("/tr/hizmetlerimiz/film/reklam-filmi", "/en/services/film/commercial"), description: isEn ? "TV & digital commercials" : "TV ve dijital reklamlar" },
+        { label: isEn ? "Promotional Film" : "Tanıtım Filmi", href: lh("/tr/hizmetlerimiz/film/tanitim-filmi", "/en/services/film/promo"), description: isEn ? "Corporate & brand films" : "Kurumsal ve marka filmleri" },
+      ],
+    },
+    {
+      title: isEn ? "Talent & Cast" : "Yetenek & Oyuncu",
+      items: [
+        { label: isEn ? "Management" : "Menajerlik", href: lh("/tr/hizmetlerimiz/menajerlik", "/en/services/management"), description: isEn ? "Artist representation" : "Sanatçı yönetimi" },
+        { label: "Cast", href: lh("/tr/hizmetlerimiz/cast", "/en/services/cast"), description: isEn ? "Casting services" : "Oyuncu seçimi hizmetleri" },
+      ],
+    },
+    {
+      title: isEn ? "Events & Organization" : "Etkinlik & Organizasyon",
+      items: [
+        { label: isEn ? "Organization" : "Organizasyon", href: lh("/tr/hizmetlerimiz/organizasyon", "/en/services/organization"), description: isEn ? "Event production & management" : "Etkinlik yapımı ve yönetimi" },
+      ],
+    },
+  ],
+};
+
+const navItems: NavItem[] = [
+  { href: isEn ? "/en/" : "/", label: isEn ? "Home" : "Anasayfa" },
+  {
+    href: isEn ? "/en/services" : "/tr/hizmetlerimiz",
+    label: isEn ? "Services" : "Hizmetlerimiz",
+    megaMenu: hizmetlerMegaMenu,
+  },
+  {
+    href: isEn ? "/en/about" : "/tr/hakkimizda",
+    label: isEn ? "About" : "Hakkımızda",
+  },
+  {
+    href: isEn ? "/en/contact" : "/tr/iletisim",
+    label: isEn ? "Contact" : "İletişim",
+  },
+];
+---
+
+<nav class="relative z-50 w-full">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <!-- Left: Logo -->
+      <NavigationLogo href={isEn ? "/en/" : "/"} />
+
+      <!-- Center: Desktop Menu -->
+      <NavigationDesktopMenu
+        navItems={navItems}
+        currentPath={currentPath}
+        isEn={isEn}
+      />
+
+      <!-- Right: Language Switcher + Mobile Menu Button -->
+      <div class="flex items-center gap-4">
+        <NavigationLanguageSwitcher currentPath={currentPath} isEn={isEn} />
+        
+        <NavigationMobileMenu
+          navItems={navItems}
+          currentPath={currentPath}
+          isEn={isEn}
+          langSwitchHref={langSwitchHref()}
+        />
+      </div>
+    </div>
+  </div>
+</nav>

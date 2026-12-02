@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import WhatsAppButton from '../../../../components/WhatsAppButton.astro';
+
+const base = '/en/services/film';
+---
+
+<BaseLayout frontmatter={{
+  title: 'TV Series & Streaming Production Services | Cinerji Yapım Antalya, Turkey',
+  description: 'Based in Antalya, Cinerji Yapım provides end-to-end TV series and streaming production services across Turkey, covering script development, casting, location scouting, filming, and post-production.',
+  lang: 'en',
+  pathname: `${base}/series`,
+  locale: 'en',
+  breadcrumbs: [
+    { name: 'Home', url: '/en/' },
+    { name: 'Services', url: '/en/services' },
+    { name: 'Film', url: `${base}` },
+    { name: 'Series', url: `${base}/series` },
+  ],
+  meta: {
+    keywords: ['TV series production Turkey', 'drama series production Antalya', 'television production company Turkey', 'streaming series filming Turkey', 'Cinerji Yapım', 'Turkish drama production'],
+  },
+}}>
+  <WhatsAppButton />
+  <section class="py-20 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-16">
+        <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">Film</span>
+        <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">TV Series & Streaming Production Services</h1>
+        <p class="text-lg text-gray-400 leading-relaxed">
+          In today&rsquo;s multi-billion-dollar global television and streaming industry, <strong>television series</strong> stand as the primary driving force of content production. As one of the fastest-growing segments in visual media services, episodic content builds the strongest audience engagement across both broadcast television and digital streaming platforms (OTT/SVOD).
+        </p>
+        <p class="text-lg text-gray-400 leading-relaxed mt-4">
+          <strong>Cinerji Yapım</strong> provides end-to-end <strong>script development, project design, full-scale production, and technical infrastructure</strong> to help you bring your television and digital series projects to life.
+        </p>
+      </div>
+
+      <div class="mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6">The Global Series Market & Turkey&rsquo;s Production Power</h2>
+        <p class="text-lg text-gray-400 leading-relaxed mb-4">
+          The leading countries worldwide in original series production are <strong>India, China, Russia, Nigeria, and Turkey</strong>. Examining the share of series within each nation&rsquo;s total content output highlights the scale of the industry:
+        </p>
+        <ul class="space-y-3 text-gray-300 mb-6 list-disc list-inside">
+          <li><strong>India:</strong> <strong>80%</strong> of total produced content</li>
+          <li><strong>China:</strong> <strong>60%</strong> of total produced content</li>
+          <li><strong>Russia & Nigeria:</strong> <strong>45%</strong> of total produced content</li>
+          <li><strong>Turkey:</strong> <strong>44%</strong> of total produced content</li>
+        </ul>
+        <p class="text-lg text-gray-400 leading-relaxed mb-4">
+          There is a direct correlation between the economic volume of the television industry and daily viewing habits. Globally, the United States leads daily screen time with <strong>over 8 hours</strong> of television consumption per day, while Turkey ranks among the world&rsquo;s most strategic production and export hubs for drama series.
+        </p>
+      </div>
+
+      <div class="mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6">End-to-End Series Infrastructure with Cinerji Yapım</h2>
+        <p class="text-lg text-gray-400 leading-relaxed mb-6">
+          Combining our Antalya-based production capabilities with an experienced creative and technical team, we support every phase of your domestic and international series projects:
+        </p>
+        <ul class="space-y-4 text-gray-300 list-disc list-inside">
+          <li>
+            <strong>Script & Project Development:</strong> Story architecture, episode treatments, production budgeting, and pitch deck preparation.
+          </li>
+          <li>
+            <strong>Casting & Talent Management:</strong> Building lead, supporting, and background cast ensembles tailored to your script&rsquo;s character profiles.
+          </li>
+          <li>
+            <strong>Location Management & Set Construction:</strong> Location scouting and full set logistics across Antalya&rsquo;s diverse natural, historical, and modern venues, as well as throughout Turkey.
+          </li>
+          <li>
+            <strong>Technical Production & Filming:</strong> Broadcast-standard cinema cameras, lighting, sound systems, and specialized production crews.
+          </li>
+          <li>
+            <strong>Post-Production:</strong> Episodic editing, color grading, original score integration, and sound mixing tailored for broadcast and streaming specifications.
+          </li>
+        </ul>
+      </div>
+
+      <div class="mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6 text-center">Frequently Asked Questions</h2>
+        <dl class="space-y-8 max-w-3xl mx-auto">
+          <div>
+            <dt class="text-xl font-semibold text-white mb-2">What TV series production services does Cinerji Yapım offer?</dt>
+            <dd class="text-gray-400 leading-relaxed">Cinerji Yapım provides full-service series production, including script and project development, casting, location scouting, technical crew and equipment rental, set management, and post-production.</dd>
+          </div>
+          <div>
+            <dt class="text-xl font-semibold text-white mb-2">Which countries produce the highest share of original TV series?</dt>
+            <dd class="text-gray-400 leading-relaxed">According to global industry data, India (80%), China (60%), Russia (45%), Nigeria (45%), and Turkey (44%) hold the highest shares of original series within their total audiovisual content production.</dd>
+          </div>
+          <div>
+            <dt class="text-xl font-semibold text-white mb-2">Do you produce series for digital streaming platforms as well as broadcast TV?</dt>
+            <dd class="text-gray-400 leading-relaxed">Yes. Alongside traditional broadcast television dramas, we provide comprehensive production services for mini-series, web series, and original content tailored for global and regional OTT/SVOD streaming platforms.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="mt-16 text-center">
+        <a href="/en/contact" class="inline-block bg-[#e63946] text-[#ffffff] px-8 py-3 font-medium rounded-lg hover:bg-[#c52e3f] transition-all duration-300">
+          Get a Quote for Your Project
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

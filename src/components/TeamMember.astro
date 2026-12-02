@@ -1,0 +1,154 @@
+---
+const currentLang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'tr';
+
+const teamMembers = [
+  {
+    id: 'ali-abedi',
+    title: currentLang === 'en' ? 'Ali ABEDI' : 'Ali ABEDİ',
+    role: currentLang === 'en' ? 'Director - Sound Artist' : 'Yönetmen - Ses Sanatçısı',
+    image: '/images/team/ali-abedi.webp',
+    shortBio: currentLang === 'en' ? 'Cinema, TV director and dubbing artist.' : 'Sinema, tv bölümü mezunu -İran tv yönetmenlik, seslendirme,dublaj -İran tv Sinema derneği dublaj -Gem Tv Antalya ve Malezya',
+    fullBio: currentLang === 'en' ? 'Cinema, TV department graduate - Iran TV directing, dubbing, voice-over - Iran TV Cinema Association dubbing - Gem Tv Antalya and Malaysia dubbing director. Projects: Sefirin Kızı, Aziz, Öyle Bir Zamanı Ki, Karadayı, İçerde, Vatanım Sensin, Aşk Mantık İntikam, Tatlı Yalan, Menejerimi Ara, Kuzey Güney, Fatmagülün Suçu Ne?, Merhamet, Eşkiya Dünyaya Hükümdar Olmaz, Çukur and many more projects acting, dubbing direction and direction.' : 'Sinema,tv bölümü mezunu -İran tv yönetmenlik, seslendirme,dublaj -İran tv Sinema derneği dublaj -Gem Tv Antalya ve Malezya dublaj müdürlüğü. Projeler: Sefirin kızı, Aziz, Öyle bir zamanki, Karadayı, İçerde, Vatanım sensin, Aşk mantık intikam, Tatlı yalan, Menejerimi Ara, Kuzey Güney, Fatmagül\'ün Suçu Ne?, Merhamet, Eşkiya Dünyaya Hükümdar Olmaz, Çukur ve birçok projede oyunculuk, dublaj müdürlüğü ve yönetmenlik yapmıştır.',
+  },
+  {
+    id: 'mahtab-tabesh',
+    title: currentLang === 'en' ? 'Mahtab Tabesh' : 'Mahtab Tabesh',
+    role: currentLang === 'en' ? 'Creative Director - Sound Artist' : 'Creative Director - Ses Sanatçısı',
+    image: '/images/team/mahtab-tabesh.webp',
+    shortBio: currentLang === 'en' ? 'Iran Theater and Cinema department graduate.' : '-İran Tiyatro bölümü mezunu\n-İran Sinema ve Tv bölümü mezunu\n-Türkçe,İngilizce,Farsça',
+    fullBio: currentLang === 'en' ? 'Iran Theater department graduate; Iran Cinema and TV department graduate; Turkish, English, Farsi. Projects: Sefirin kızı,Aşkı Memnu,Firüze Hanım,Vatanım Sensin,Ufak Tefek Cinayetler,Şahsiyet,Zemheri,Arıza,Ada Masalı,Menejerimi Ara and many more projects voice acting. Acting at Gem Tv. Also many song lyrics and compositions, a successful artist.' : '-İran Tiyatro bölümü mezunu\n-İran Sinema ve Tv bölümü mezunu \n-Türkçe,İngilizce,Farsça\nProjeler**\n-Sefirin kızı,Aşkı Memnu,Firüze Hanım,Vatanım Sensin,Ufak Tefek Cinayetler,Şahsiyet,Zemheri,Arıza,Ada Masalı ,Menejerimi Ara ve bir çok projede seslendirme görevinde bulunmuştur.\n-Gem Tv de oyunculuk yapmıştır.\n-Aynı zamanda Çok sayıda Şarkı söz ve besteleri vardır,başarılı bir sanatçıdır',
+  },
+  {
+    id: 'silan-bakir',
+    title: currentLang === 'en' ? 'Silân BAKIR' : 'Şilan BAKIR',
+    role: currentLang === 'en' ? 'General Coordinator - Actor' : 'General Coordinator - Oyuncu',
+    image: '/images/team/silan-bakir.webp',
+    shortBio: currentLang === 'en' ? 'Law school student.' : 'Hukuk fakültesi öğrencisi olmakla birlikte yukarıda ki belirtilenler dışında birçok projede farklı departmanlarda yer aldı',
+    fullBio: currentLang === 'en' ? 'Law school student but involved in many projects in various departments beyond those mentioned above. Commercial Films: KFC - Production Assistant, Getir - Production Manager, Elseve - Production Manager. Cinema Films: Yıldızlarda Kayar - Character Actor, Yıldızlarda Kayar - Production Assistant, Yalancı Sevgilim - Production Manager. Series: Seyyar - Casting Director, Yeşilçam - Casting Director, Mahrem - Casting Supervisor, Payitaht Abdülhamit - Episode Actor. Known for efforts in executing local production and on-camera projects. Aiming for success of projects carried out within CİNERJİ Yapım and making it heard in global and local communities.' : 'Hukuk fakültesi öğrencisi olmakla birlikte yukarıda ki belirtilenler dışında birçok projede farklı departmanlarda yer aldı.\n\nReklam Filmleri:\nKFC - Yapım Asistanı\nGetir - Yapım Amiri\nElseve - Yapım Amiri\n\nSinema Filmleri:\nYıldızlarda Kayar - Karakter Oyuncusu\nYıldızlarda Kayar - Yapım Asistanı\nYalancı Sevgilim - Yapım Amiri\n\nDizi:\nSeyyar - Cast Direktörü\nYeşilçam - Cast Direktörü\nMahrem - Cast Sorumlusu\nPayitaht Abdülhamit - Bölüm Oyuncusu\n\nHukuk fakültesi öğrencisi olmakla birlikte yukarıda ki belirtilenler dışında birçok projede farklı departmanlarda yer aldı.\nYerli Prodüksiyon ve kamera önü projelerini hayata geçirilmesinde gösterdiği gayretle anılmaktadır.\nCİNERJİ yapım bünyesinde yapacağı projelerin başarılarını, global ve yerli camiada ses getirmesini hedeflemekte.',
+  },
+];
+
+const readMoreText = currentLang === 'tr' ? 'Devamını oku' : 'Read more';
+const closeText = currentLang === 'tr' ? 'Kapat' : 'Close';
+---
+
+<section class="team-section" id="team">
+  <div class="container">
+    <h2 class="section-title">{currentLang === 'tr' ? 'Ekip Üyelerimiz' : 'Our Team'}</h2>
+    <div class="team-grid">
+      {teamMembers.map((member) => (
+        <article class="team-card">
+          <div class="team-image">
+            <img src={member.image} alt={member.title} loading="lazy" />
+          </div>
+          <div class="team-info">
+            <h3>{member.title}</h3>
+            <span class="team-role">{member.role}</span>
+            <p class="team-short">{member.shortBio}</p>
+            <button type="button" onclick={`event.stopPropagation(); openModal('modal-${member.id}')`}>{readMoreText}</button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Modals rendered outside the grid to prevent duplicate rendering -->
+{teamMembers.map((member) => (
+  <div id={`modal-${member.id}`} class="modal" role="dialog" aria-modal="true" aria-labelledby={`modal-title-${member.id}`}>
+    <div class="modal-content">
+      <button type="button" class="modal-close" onclick={`event.stopPropagation(); closeModal('modal-${member.id}')`} aria-label={closeText}>&times;</button>
+      <h3 id={`modal-title-${member.id}`}>{member.title}</h3>
+      <span class="team-role">{member.role}</span>
+      <div class="modal-body">
+        <p class="team-full">{member.fullBio}</p>
+      </div>
+    </div>
+  </div>
+))}
+
+<style>
+.team-section { padding: 5rem 0; background: #050505; }
+.team-section .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.section-title { text-align: center; color: #fff; font-size: 2.5rem; margin-bottom: 3rem; font-family: 'Playfair Display', serif; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+.team-card { background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s ease; }
+.team-card:hover { transform: translateY(-5px); border-color: #e63946; }
+.team-image { height: 220px; overflow: hidden; }
+.team-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.team-info { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.team-info h3 { color: #fff; font-size: 1.5rem; margin: 0 0 0.5rem 0; font-family: 'Playfair Display', serif; }
+.team-role { color: #e63946; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.75rem; display: block; }
+.team-short { color: #9ca3af; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem; flex: 1; white-space: pre-wrap; }
+.team-info button { background: #e63946; color: #fff; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: background 0.3s ease; align-self: flex-start; }
+.team-info button:hover { background: #d62828; }
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; justify-content: center; align-items: center; padding: 2rem; box-sizing: border-box; }
+.modal-content { background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 16px; padding: 2rem; max-width: 700px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
+.modal-close { position: absolute; top: 1rem; right: 1.5rem; color: #e63946; font-size: 2rem; font-weight: bold; cursor: pointer; line-height: 1; background: none; border: none; padding: 0; }
+.modal-close:hover { color: #fff; }
+.modal-content h3 { color: #fff; font-size: 2rem; margin: 0 0 0.5rem 0; font-family: 'Playfair Display', serif; }
+.modal-content .team-role { color: #e63946; font-size: 1rem; margin-bottom: 1rem; display: block; }
+.modal-body { max-height: 70vh; overflow-y: auto; padding-right: 0.5rem; }
+.modal-body .team-full { color: #d1d5db; font-size: 1rem; line-height: 1.8; white-space: pre-wrap; }
+
+/* Scrollbar styling for modal */
+.modal-content::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar { width: 8px; }
+.modal-content::-webkit-scrollbar-track,
+.modal-body::-webkit-scrollbar-track { background: #1a1a1a; border-radius: 4px; }
+.modal-content::-webkit-scrollbar-thumb,
+.modal-body::-webkit-scrollbar-thumb { background: #e63946; border-radius: 4px; }
+.modal-content::-webkit-scrollbar-thumb:hover,
+.modal-body::-webkit-scrollbar-thumb:hover { background: #ff4d5a; }
+</style>
+
+<script is:inline>
+function openModal(id) { 
+  const el = document.getElementById(id); 
+  if (el) { 
+    el.style.display = 'flex'; 
+    // Focus the close button for accessibility
+    const closeBtn = el.querySelector('.modal-close');
+    if (closeBtn) closeBtn.focus();
+    // Trap focus
+    el.setAttribute('data-modal-open', 'true');
+    document.body.style.overflow = 'hidden';
+  } 
+}
+
+function closeModal(id) { 
+  const el = document.getElementById(id); 
+  if (el) { 
+    el.style.display = 'none'; 
+    el.removeAttribute('data-modal-open');
+    document.body.style.overflow = '';
+  } 
+}
+
+// Make functions globally available for onclick handlers
+window.openModal = openModal;
+window.closeModal = closeModal;
+
+// Close modal on backdrop click (but not on content click)
+document.addEventListener('click', function(event) { 
+  const target = event.target;
+  if (target.classList.contains('modal') && target.hasAttribute('data-modal-open')) { 
+    closeModal(target.id);
+  } 
+});
+
+// Close modal on Escape key
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    const openModal = document.querySelector('.modal[data-modal-open="true"]');
+    if (openModal) closeModal(openModal.id);
+  }
+});
+
+// Prevent clicks inside modal-content from bubbling to backdrop handler
+document.addEventListener('click', function(event) {
+  if (event.target.closest('.modal-content')) {
+    event.stopPropagation();
+  }
+});
+</script>

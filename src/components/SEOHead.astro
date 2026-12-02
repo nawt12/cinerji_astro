@@ -1,0 +1,177 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  pathname: string;
+  locale: 'tr' | 'en';
+  image?: string;
+  type?: 'website' | 'article';
+  breadcrumbs?: Array<{ name: string; url: string }>;
+  keywords?: string[];
+}
+
+const { title, description, pathname, locale, image, type = 'website', breadcrumbs, keywords } = Astro.props;
+
+const baseUrl = 'https://www.cinerjiyapim.com.tr';
+const url = `${baseUrl}${pathname}`;
+const lang = locale === 'tr' ? 'tr-TR' : 'en-US';
+
+// Generate proper alternate URLs with locale-aware path mapping
+function getAlternateUrl(path: string, targetLocale: 'tr' | 'en'): string {
+  const trToEnMap: Record<string, string> = {
+    '/': '/en/',
+    '/tr/hakkimizda': '/en/about',
+    '/tr/hizmetlerimiz': '/en/services',
+    '/tr/hizmetlerimiz/film': '/en/services/film',
+    '/tr/hizmetlerimiz/film/sinema': '/en/services/film/cinema',
+    '/tr/hizmetlerimiz/film/dizi': '/en/services/film/series',
+    '/tr/hizmetlerimiz/film/belgesel': '/en/services/film/documentary',
+    '/tr/hizmetlerimiz/film/reklam-filmi': '/en/services/film/commercial',
+    '/tr/hizmetlerimiz/film/tanitim-filmi': '/en/services/film/promo',
+    '/tr/hizmetlerimiz/menajerlik': '/en/services/management',
+    '/tr/hizmetlerimiz/cast': '/en/services/cast',
+    '/tr/hizmetlerimiz/organizasyon': '/en/services/organization',
+    '/tr/iletisim': '/en/contact',
+    '/tr/blog': '/en/blog',
+    '/hizmetler': '/en/services',
+    '/iletisim': '/en/contact',
+    '/hakkimizda': '/en/about',
+    '/sinema': '/en/services/film/cinema',
+    '/dizi': '/en/services/film/series',
+    '/belgesel': '/en/services/film/documentary',
+    '/reklam-filmi': '/en/services/film/commercial',
+    '/tanitim-filmi': '/en/services/film/promo',
+    '/menajerlik': '/en/services/management',
+    '/cast': '/en/services/cast',
+    '/organizasyon': '/en/services/organization',
+    '/blog': '/en/blog',
+  };
+
+  const enToTrMap: Record<string, string> = {
+    '/en/': '/',
+    '/en/about': '/tr/hakkimizda',
+    '/en/services': '/tr/hizmetlerimiz',
+    '/en/services/film': '/tr/hizmetlerimiz/film',
+    '/en/services/film/cinema': '/tr/hizmetlerimiz/film/sinema',
+    '/en/services/film/series': '/tr/hizmetlerimiz/film/dizi',
+    '/en/services/film/documentary': '/tr/hizmetlerimiz/film/belgesel',
+    '/en/services/film/commercial': '/tr/hizmetlerimiz/film/reklam-filmi',
+    '/en/services/film/promo': '/tr/hizmetlerimiz/film/tanitim-filmi',
+    '/en/services/management': '/tr/hizmetlerimiz/menajerlik',
+    '/en/services/cast': '/tr/hizmetlerimiz/cast',
+    '/en/services/organization': '/tr/hizmetlerimiz/organizasyon',
+    '/en/contact': '/tr/iletisim',
+    '/en/blog': '/tr/blog',
+  };
+
+  if (targetLocale === 'en') {
+    const mapped = trToEnMap[path];
+    if (mapped) return `${baseUrl}${mapped}`;
+    // Fallback: replace /tr/ with /en/
+    return `${baseUrl}${path.replace(/^\/tr\//, '/en/')}`;
+  } else {
+    const mapped = enToTrMap[path];
+    if (mapped) return `${baseUrl}${mapped}`;
+    // Fallback: replace /en/ with /tr/
+    return `${baseUrl}${path.replace(/^\/en\//, '/tr/')}`;
+  }
+}
+
+const alternateTr = locale === 'tr' ? url : getAlternateUrl(pathname, 'tr');
+const alternateEn = locale === 'en' ? url : getAlternateUrl(pathname, 'en');
+
+// Schema.org LocalBusiness - Updated with correct Antalya address
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  'name': 'Cinerji Yapım',
+  'image': image ? `${baseUrl}${image}` : `${baseUrl}/images/hero-poster.jpg`,
+  'description': description,
+  'url': url,
+  'telephone': '+90-501-343-23-17',
+  'address': {
+    '@type': 'PostalAddress',
+    'streetAddress': 'ÇAGLAYAN MAH. BARINAKLAR BLV. BURCU APT. BURCU NO: 39 İÇ KAPI NO: 2',
+    'addressLocality': 'MURATPASA',
+    'addressCountry': 'TR',
+  },
+  'sameAs': [
+    'https://www.instagram.com/cinerjiyapim',
+    'https://www.linkedin.com/company/cinerjiyapim',
+    'https://www.youtube.com/cinerjiyapim',
+  ],
+};
+
+// Schema.org BreadcrumbList
+const breadcrumbSchema = breadcrumbs ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  'itemListElement': breadcrumbs.map((b: { name: string; url: string }, i: number) => ({
+    '@type': 'ListItem',
+    'position': i + 1,
+    'name': b.name,
+    'item': `${baseUrl}${b.url}`,
+  })),
+} : null;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+    {keywords && keywords.length > 0 && (
+      <meta name="keywords" content={keywords.join(', ')} />
+    )}
+<link rel="canonical" href={url} />
+<link rel="alternate" hreflang="tr" href={alternateTr} />
+<link rel="alternate" hreflang="en" href={alternateEn} />
+<link rel="alternate" hreflang="x-default" href={url} />
+
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:type" content={type} />
+<meta property="og:locale" content={lang} />
+{image && <meta property="og:image" content={`${baseUrl}${image}`} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{image && <meta name="twitter:image" content={`${baseUrl}${image}`} />}
+
+<script type="application/ld+json">
+  {JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    'name': 'Cinerji Yapım',
+    'url': baseUrl,
+    'logo': `${baseUrl}/images/logo.svg`,
+    'sameAs': [
+      'https://www.instagram.com/cinerjiyapim',
+      'https://www.linkedin.com/company/cinerjiyapim',
+      'https://www.youtube.com/cinerjiyapim',
+    ],
+    'contactPoint': {
+      '@type': 'ContactPoint',
+      'telephone': '+90-501-343-23-17',
+      'contactType': 'customer service',
+      'availableLanguage': ['Turkish', 'English'],
+    },
+    'address': {
+      '@type': 'PostalAddress',
+      'streetAddress': 'ÇAGLAYAN MAH. BARINAKLAR BLV. BURCU APT. BURCU NO: 39 İÇ KAPI NO: 2',
+      'addressLocality': 'MURATPASA',
+      'addressCountry': 'TR',
+    },
+  })}
+</script>
+
+{localBusinessSchema && (
+  <script type="application/ld+json">
+    {JSON.stringify(localBusinessSchema)}
+  </script>
+)}
+
+{breadcrumbSchema && (
+  <script type="application/ld+json">
+    {JSON.stringify(breadcrumbSchema)}
+  </script>
+)}

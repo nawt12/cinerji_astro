@@ -1,0 +1,12 @@
+---
+import { icons } from "../data/icons";
+
+interface Props {
+  name: 'film' | 'management' | 'cast' | 'organization';
+  class?: string;
+}
+
+const { name, class: className = "" } = Astro.props;
+---
+
+<div class={className} set:html={icons[name as keyof typeof icons]} />

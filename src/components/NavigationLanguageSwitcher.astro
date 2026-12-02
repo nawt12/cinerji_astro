@@ -1,0 +1,48 @@
+---
+interface Props {
+  currentPath: string;
+  isEn: boolean;
+  class?: string;
+}
+
+const { currentPath, isEn, class: className = "" } = Astro.props;
+
+// TR <-> EN slug mapping
+const trToEn: Record<string, string> = {
+  "/tr/hizmetlerimiz": "/en/services",
+  "/tr/hakkimizda": "/en/about",
+  "/tr/iletisim": "/en/contact",
+  "/tr/hizmetlerimiz/film/sinema": "/en/services/film/cinema",
+  "/tr/hizmetlerimiz/film/dizi": "/en/services/film/series",
+  "/tr/hizmetlerimiz/film/belgesel": "/en/services/film/documentary",
+  "/tr/hizmetlerimiz/film/reklam-filmi": "/en/services/film/commercial",
+  "/tr/hizmetlerimiz/film/tanitim-filmi": "/en/services/film/promo",
+  "/tr/hizmetlerimiz/menajerlik": "/en/services/management",
+  "/tr/hizmetlerimiz/cast": "/en/services/cast",
+  "/tr/hizmetlerimiz/organizasyon": "/en/services/organization",
+  "/tr/portfolio": "/en/portfolio",
+  "/tr/blog": "/en/blog",
+};
+
+const enToTr: Record<string, string> = Object.fromEntries(
+  Object.entries(trToEn).map(([tr, en]) => [en, tr])
+);
+
+const langSwitchHref = () => {
+  if (currentPath === "/") return "/en";
+  if (currentPath === "/en") return "/";
+  if (isEn && enToTr[currentPath]) return enToTr[currentPath];
+  if (!isEn && trToEn[currentPath]) return trToEn[currentPath];
+  return "/";
+};
+---
+
+<a
+  href={langSwitchHref()}
+  class={`flex items-center gap-2 text-gray-300 hover:text-white hover:bg-[#e63946/10] transition-colors px-2 py-1.5 rounded ${className}`}
+  aria-label={isEn ? "Türkçe" : "English"}
+>
+  <span class="w-5 h-5 rounded border border-gray-600 flex items-center justify-center text-[10px] text-white bg-[#111111] font-medium">
+    {isEn ? "TR" : "EN"}
+  </span>
+</a>

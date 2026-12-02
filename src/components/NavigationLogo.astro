@@ -1,0 +1,13 @@
+---
+interface Props {
+  href?: string;
+  alt?: string;
+  class?: string;
+}
+
+const { href = "/", alt = "Cinerji Yapım Anasayfa", class: className = "" } = Astro.props;
+---
+
+<a href={href} class={`flex items-center ${className}`} aria-label={alt}>
+  <img src="/cinerji_yapim_logo.webp" alt="Cinerji Yapım" class="h-10 w-auto" loading="eager" />
+</a>

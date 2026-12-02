@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WhatsAppButton from '../../../components/WhatsAppButton.astro';
+import CastCarousel from '../../../components/CastCarousel.astro';
+---
+
+<BaseLayout frontmatter={{
+  title: 'Cast Direktörlüğü ve Uluslararası Casting Hizmetleri | Cinerji Yapım Antalya',
+  description: 'Cinerji Yapım; sinema, dizi, reklam ve uluslararası ortak yapım projelerinde dramatik karakter analizi, oyuncu koçu desteği ve çok kültürlü geniş cast havuzuyla profesyonel cast direktörlüğü sunar.',
+  lang: 'tr',
+  pathname: '/tr/hizmetlerimiz/cast',
+  locale: 'tr',
+  breadcrumbs: [
+    { name: 'Anasayfa', url: '/' },
+    { name: 'Hizmetlerimiz', url: '/tr/hizmetlerimiz' },
+    { name: 'Cast', url: '/tr/hizmetlerimiz/cast' },
+  ],
+  meta: {
+    keywords: ['cast direktörlüğü', 'cast direktörü Antalya', 'uluslararası cast ajansı', 'sinema ve reklam casting', 'oyuncu seçimi', 'Cinerji Yapım', 'çok kültürlü cast'],
+  },
+}}>
+  <WhatsAppButton />
+  <section class="py-20 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-16">
+        <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">Cast</span>
+        <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">Cast Direktörlüğü ve Profesyonel Oyuncu Seçimi</h1>
+        <p class="text-lg text-gray-400 leading-relaxed">
+          <strong>Cinerji Yapım</strong>, profesyonel ve dinamik ekibi ile kaliteyi temel ilke edinerek yerel ve uluslararası ölçekte başarılı projelere imza atmaktadır. Bünyemizde farklı kültürlerden ve yaş gruplarından oyuncular yetiştirerek, yeteneklerimizin sektördeki başarılarıyla isimlerinden söz ettirmelerini sağlıyoruz.
+        </p>
+      </div>
+
+      <div class="mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6">Dramatik Analiz ve Oyuncu Koçu Destekli Casting Süreci</h2>
+        <p class="text-lg text-gray-400 leading-relaxed mb-6">
+          Bizim için <strong>cast direktörlüğü</strong>, yalnızca fiziksel özelliklere göre oyuncu eşleştirmekten ibaret değildir. Bir projenin ruhunu doğru yansıtabilmek adına her aşamada bilimsel ve sanatsal bir metodoloji uyguluyoruz:
+        </p>
+        <ul class="space-y-4 text-gray-300 list-disc list-inside">
+          <li><strong>Dramatik Altyapı ve Karakter Analizi:</strong> Cast sürecine başlarken senaryonun genel atmosferini, karakterlerin psikolojik derinliğini ve projenin dramatik altyapısını titizlikle inceliyoruz.</li>
+          <li><strong>Oyuncu Koçu İş Birliği:</strong> Seçme (audition) ve hazırlık aşamalarında profesyonel <strong>oyuncu koçlarıyla</strong> birlikte çalışarak, adayların karakterle en doğru bağı kurmasını ve kamera önünde maksimum performans sergilemesini sağlıyoruz.</li>
+          <li><strong>Çok Kültürlü Oyuncu Havuzu:</strong> Ulusal ve uluslararası projelerin ihtiyaç duyduğu farklı etnik köken, dil ve kültürlerden geniş oyuncu kadromuzla yapımlara özgün bir zenginlik katıyoruz.</li>
+        </ul>
+      </div>
+
+      <div class="mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6">Uluslararası Projeler, Sinema ve Reklam Sektöründeki Gücümüz</h2>
+        <p class="text-lg text-gray-400 leading-relaxed mb-6">
+          Bugüne kadar özellikle <strong>uluslararası projelerde</strong> üstlendiğimiz cast direktörlüğü çalışmalarıyla sektörde fark yarattık. Son yıllarda Türkiye'de ve dünyada ses getiren <strong>sinema filmi ve reklam projelerindeki</strong> başarılı casting operasyonlarımızla standartları yukarı taşımaya devam ediyoruz.
+        </p>
+        <p class="text-lg text-gray-400 leading-relaxed">
+          Antalya'nın uluslararası çekim merkezi olma avantajını ve Türkiye genelindeki geniş iletişim ağımızı birleştirerek, yapımcıların ve yönetmenlerin aradığı en doğru yüzleri zamanında ve eksiksiz sunuyoruz.
+        </p>
+      </div>
+
+      <div class="mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6">Yeni Ortaklıklar ve Proje İş Birlikleri</h2>
+        <p class="text-lg text-gray-400 leading-relaxed">
+          Sinema filmi, televizyon dizisi, dijital platform yapımı veya reklam kampanyalarınızda karakterlerinize hayat verecek doğru cast kadrosunu oluşturmak ve <strong>yeni proje ortaklıkları</strong> geliştirmek için ekibimizle iletişime geçebilirsiniz.
+        </p>
+      </div>
+
+      <!-- Destek Verdiğimiz Sinema Filmleri Carousel -->
+      <CastCarousel
+        title="DESTEK VERDİĞİMİZ SİNEMA FİLMLERİ"
+        items={[
+          { src: '/images/cast/film/enes_batur_gercek_kahraman.png', alt: 'Enes Batur Gerçek Kahraman' },
+          { src: '/images/cast/film/enes_batur_hayal_gercek.png', alt: 'Enes Batur Hayal Gerçek' },
+          { src: '/images/cast/film/kafalar_karisik.png', alt: 'Kafalar Karışık' },
+          { src: '/images/cast/film/komutan.png', alt: 'Komutan' },
+          { src: '/images/cast/film/kurtlar_vadisi_gladio.png', alt: 'Kurtlar Vadisi Gladio' },
+          { src: '/images/cast/film/seflerin_sefi.png', alt: 'Seflerin Sefi' },
+          { src: '/images/cast/film/yalanci_sevgilim.png', alt: 'Yalancı Sevgilim' },
+        ]}
+      />
+
+      <!-- Destek Verdiğimiz Dizi Filmler Carousel -->
+      <CastCarousel
+        title="DESTEK VERDİĞİMİZ DİZİ FİLMLER"
+        items={[
+          { src: '/images/cast/series/ada_masali.png', alt: 'Ada Masalı' },
+          { src: '/images/cast/series/akrep.png', alt: 'Akrep' },
+          { src: '/images/cast/series/alev_alev.png', alt: 'Alev Alev' },
+          { src: '/images/cast/series/arka_sokaklar.png', alt: 'Arka Sokaklar' },
+          { src: '/images/cast/series/aziz.png', alt: 'Aziz' },
+          { src: '/images/cast/series/barbaroslar.png', alt: 'Barbaroslar' },
+          { src: '/images/cast/series/bas_belasi.png', alt: 'Baş Belası' },
+          { src: '/images/cast/series/cukur.png', alt: 'Çukur' },
+          { src: '/images/cast/series/dunya_hali.png', alt: 'Dünya Hali' },
+          { src: '/images/cast/series/gonul_dagi.png', alt: 'Gönül Dağı' },
+          { src: '/images/cast/series/ikimizin_sirri.png', alt: 'İkimizin Sırrı' },
+          { src: '/images/cast/series/Kalk_Gidelim.png', alt: 'Kalk Gidelim' },
+          { src: '/images/cast/series/kalp_yarasi.png', alt: 'Kalp Yarası' },
+          { src: '/images/cast/series/kirmizi_kamyon.png', alt: 'Kırmızı Kamyon' },
+          { src: '/images/cast/series/kirmizi_oda.png', alt: 'Kırmızı Oda' },
+          { src: '/images/cast/series/menajerimi_ara.png', alt: 'Menajerimi Ara' },
+          { src: '/images/cast/series/nobet.png', alt: 'Nöbet' },
+          { src: '/images/cast/series/payitaht_abdulhamit.png', alt: 'Payitaht Abdülhamit' },
+          { src: '/images/cast/series/sadakatsiz-1.png', alt: 'Sadakatsız' },
+          { src: '/images/cast/series/savasci_kilic.png', alt: 'Savaşçı Kılıç' },
+          { src: '/images/cast/series/seksenler.png', alt: 'Seksenler' },
+          { src: '/images/cast/series/sen_cal_kapimi.png', alt: 'Sen Çal Kapımı' },
+          { src: '/images/cast/series/yargi.png', alt: 'Yargı' },
+          { src: '/images/cast/series/yer_gok_ask.png', alt: 'Yer Gök Aşk' },
+        ]}
+      />
+
+      <div class="mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6 text-center">Sıkça Sorulan Sorular</h2>
+        <dl class="space-y-8 max-w-3xl mx-auto">
+          <div>
+            <dt class="text-xl font-semibold text-white mb-2">Cinerji Yapım cast direktörlüğü sürecinde nasıl bir yöntem izler?</dt>
+            <dd class="text-gray-400 leading-relaxed">Cast seçiminde öncelikle projenin senaryosu ve karakterlerin dramatik altyapısı analiz edilir. Ardından farklı kültürlerden oluşan geniş oyuncu havuzundan uygun adaylar belirlenir ve profesyonel oyuncu koçları eşliğinde gerçekleştirilen deneme çekimleriyle (audition) proje için en doğru isimler seçilir.</dd>
+          </div>
+          <div>
+            <dt class="text-xl font-semibold text-white mb-2">Uluslararası yapımlar için cast direktörlüğü hizmeti veriyor musunuz?</dt>
+            <dd class="text-gray-400 leading-relaxed">Evet. Cinerji Yapım, özellikle yabancı yapım şirketlerinin Türkiye'de ve Antalya bölgesinde gerçekleştirdiği uluslararası sinema, dizi ve reklam projelerinde çok dilli ve farklı kültürlerden oyuncu teminiyle öne çıkan bir cast direktörlüğü deneyimine sahiptir.</dd>
+          </div>
+          <div>
+            <dt class="text-xl font-semibold text-white mb-2">Cast direktörlüğü hizmeti hangi proje türlerini kapsamaktadır?</dt>
+            <dd class="text-gray-400 leading-relaxed">Sinema filmleri, televizyon ve dijital platform dizileri, ulusal ve küresel reklam filmleri, müzik klipleri ve belgesel projeleri için başrol, yardımcı oyuncu ve ana cast seçimi hizmetleri sunmaktayız.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="mt-16 text-center">
+        <a href="/tr/iletisim" class="inline-block bg-[#e63946] text-[#ffffff] px-8 py-3 font-medium rounded-lg hover:bg-[#c52e3f] transition-all duration-300">
+          Projeniz İçin Teklif Alın
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

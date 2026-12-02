@@ -1,0 +1,16 @@
+# Cinerji Yapım - robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://www.cinerjiyapim.com.tr/sitemap-index.xml
+
+# Disallow admin/private areas
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_astro/
+Disallow: /*.json$
+Disallow: /*.xml$
+
+# Crawl-delay for polite crawling
+Crawl-delay: 10

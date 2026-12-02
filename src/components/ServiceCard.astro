@@ -1,0 +1,37 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  icon?: string;
+  image?: string;
+  href?: string;
+}
+const { title, subtitle, icon, image, href } = Astro.props;
+---
+
+<article class="group relative p-8 md:p-12 bg-[#0a0a0a] border border-[#1a1a1a] rounded-2xl hover:border-[#e63946]/50 hover:bg-[#0a0a0a]/80 transition-all duration-500 backdrop-blur-sm">
+  {image && (
+    <div class="mb-6 h-48 overflow-hidden rounded-xl">
+      <img
+        src={image}
+        alt={title}
+        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+      />
+    </div>
+  )}
+  {icon && (
+    <div class="w-12 h-12 mb-6 flex items-center justify-center rounded-xl bg-[#e63946]/10 text-[#e63946] group-hover:bg-[#e63946] group-hover:text-[#ffffff] transition-colors duration-300">
+      <span class="text-2xl">{icon}</span>
+    </div>
+  )}
+  <h3 class="text-xl md:text-2xl font-display font-bold text-white mb-4 group-hover:text-[#e63946] transition-colors duration-300">{title}</h3>
+  <p class="text-sm md:text-base text-gray-400 leading-relaxed mb-6">{subtitle}</p>
+  {href && (
+    <a
+      href={href}
+      class="inline-flex items-center gap-2 text-sm font-medium text-[#e63946] hover:text-white group-hover:translate-x-1 transition-all duration-300"
+    >
+      Daha Fazla <span>→</span>
+    </a>
+  )}
+</article>

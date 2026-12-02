@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import TeamMember from '../../components/TeamMember.astro';
+---
+
+<BaseLayout frontmatter={{
+  title: 'Cinerji Yapım Hakkında | Antalya Cast Ajansı, Menajerlik ve Prodüksiyon',
+  description: 'Antalya merkezli Cinerji Yapım; dizi, sinema, reklam ve tanıtım filmi projeleri için profesyonel cast, menajerlik ve prodüksiyon hizmetleri sunmaktadır.',
+  lang: 'tr',
+  pathname: '/tr/hakkimizda',
+  locale: 'tr',
+  breadcrumbs: [
+    { name: 'Anasayfa', url: '/' },
+    { name: 'Hakkımızda', url: '/tr/hakkimizda' },
+  ],
+}}>
+  <WhatsAppButton />
+  <section class="py-20 bg-[#050505]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">Hakkımızda</span>
+        <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6 section-title">Cinerji Yapım Hakkında</h2>
+        <p class="text-lg text-gray-400 max-w-xl mx-auto leading-relaxed">
+          Cinerji Yapım, profesyonel ve dinamik ekibi ile kaliteyi temel ilke edinerek medya ve eğlence sektöründe başarılı projelere imza atan <strong>Antalya merkezli bir cast, menajerlik ve prodüksiyon ajansıdır.</strong>
+        </p>
+      </div>
+
+      <div class="mb-16">
+        <h3 class="text-2xl font-display font-bold text-white mb-6">Yetenek Yönetimi ve Oyuncu Gelişimi</h3>
+        <p class="text-lg text-gray-400 leading-relaxed mb-6">
+          Bünyemizde farklı kültürlerden oyuncular yetiştirerek sektördeki başarılarıyla isimlerinden söz ettirmeyi başardık ve bu vizyonla büyümeye devam ediyoruz. <strong>Her yaş grubundan</strong> oyuncu adayına fırsat tanıyarak geniş cast kadromuzda yer almalarını sağlıyoruz.
+        </p>
+        <p class="text-lg text-gray-400 leading-relaxed mb-6">
+          Kaliteli ve güvenilir hizmet anlayışımız, bizi sektörde fark yaratan kurumlar arasına taşımıştır. Sinema ve televizyon dünyasına özgü yeteneklerinizi en doğru şekilde değerlendirebilmeniz için kariyer yolculuğunuza ortak oluyor; atacağınız adımları ve alacağınız eğitimleri destekleyerek geleceğin başarılı oyuncuları arasında yer almanız için titizlikle çalışıyoruz.
+        </p>
+      </div>
+
+      <div class="mb-16">
+        <h3 class="text-2xl font-display font-bold text-white mb-6">Hizmet Alanlarımız ve Prodüksiyon Çözümlerimiz</h3>
+        <p class="text-lg text-gray-400 leading-relaxed mb-6">
+          Merkezi <strong>Antalya</strong>'da bulunan ajansımızın profesyonel rehberliği eşliğinde oyunculuk mesleğine güvenle ilk adımı atabilirsiniz. Cinerji Yapım olarak faaliyetlerimizi yalnızca dizi ve sinema filmleri ile sınırlı tutmuyor; medya sektörünün farklı ihtiyaçlarına yönelik bütüncül çözümler üretiyoruz:
+        </p>
+        <ul class="space-y-4 text-gray-400 leading-relaxed list-disc pl-6 mb-6">
+          <li><strong>Cast Ajansı Hizmetleri:</strong> Dizi, sinema, reklam ve klip projeleri için her yaş ve profilden oyuncu temini.</li>
+          <li><strong>Oyuncu Menajerliği:</strong> Kariyer planlaması, proje yönlendirmesi ve profesyonel temsil süreçleri.</li>
+          <li><strong>Prodüksiyon ve Çekim Hizmetleri:</strong> Reklam çekimleri, kurumsal tanıtım filmleri ve belgesel projeleri için uçtan uca yapım desteği.</li>
+        </ul>
+      </div>
+
+      <div class="mb-16">
+        <p class="text-lg text-gray-400 leading-relaxed">
+          Her geçen gün büyüyen yaratıcı ailemizle birlikte, hem yetenekli adaylara yeni kapılar açmaya hem de markalar ve yapımcılar için yüksek standartlarda prodüksiyon hizmetleri sunmaya devam ediyoruz.
+        </p>
+      </div>
+
+      <!-- NEDEN CİNERJİ? Section from old site -->
+      <div class="mb-16">
+        <h3 class="text-2xl font-display font-bold text-white mb-6 text-center">NEDEN CİNERJİ?</h3>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-6 hover:border-[#e63946]/50 transition-colors">
+            <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">HEDEF</span>
+            <h4 class="text-lg font-display font-bold text-white mb-3">Başarıya Giden Yol</h4>
+            <p class="text-gray-400 leading-relaxed text-sm">Hedef belirlemeden geçtiği düşüncesine inanarak, hizmetlerimizin geniş kitlelere ulaşmasını hedefledik.</p>
+          </div>
+          <div class="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-6 hover:border-[#e63946]/50 transition-colors">
+            <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">YOLCULUK</span>
+            <h4 class="text-lg font-display font-bold text-white mb-3">Birlikte Oluşturuyoruz</h4>
+            <p class="text-gray-400 leading-relaxed text-sm">Kaliteli ve güvenilir hizmet anlayışımız ile yapımlarınızı birlikte oluşturuyoruz. Uzman kadromuzun deneyimlerinden faydalanarak ilerleyeceğiniz yolun yönünü birlikte belirliyoruz.</p>
+          </div>
+          <div class="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-6 hover:border-[#e63946]/50 transition-colors">
+            <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">ÇALIŞMA</span>
+            <h4 class="text-lg font-display font-bold text-white mb-3">Profesyonel Sonuçlar</h4>
+            <p class="text-gray-400 leading-relaxed text-sm">Fuarlar, katalog çekimleri, tanıtımlar ve daha birçok alanda profesyonel çalışmalarımız ile başarılı sonuçlar alıyoruz.</p>
+          </div>
+          <div class="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-6 hover:border-[#e63946]/50 transition-colors">
+            <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">HAYAL / GERÇEK</span>
+            <h4 class="text-lg font-display font-bold text-white mb-3">Hayalleriniz Bizimle</h4>
+            <p class="text-gray-400 leading-relaxed text-sm">Hedefimiz, oyunculuk hayali olan adaylarımızın hayallerine ortak olarak daha da büyümektir.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-8 md:p-12 mt-16">
+        <h3 class="text-xl font-display font-bold text-white mb-6">Sıkça Sorulan Sorular</h3>
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-lg font-display font-bold text-white mb-2">Cinerji Yapım nerede faaliyet göstermektedir?</h4>
+            <p class="text-gray-400 leading-relaxed">Cinerji Yapım'ın merkezi Antalya'da bulunmaktadır; ancak yerel ve ulusal çapta dizi, sinema, reklam ve prodüksiyon projelerine cast ve yapım desteği sağlamaktadır.</p>
+          </div>
+          <div>
+            <h4 class="text-lg font-display font-bold text-white mb-2">Cinerji Yapım bünyesine kimler başvurabilir?</h4>
+            <p class="text-gray-400 leading-relaxed">Oyunculuk hedefi olan, farklı kültürlerden ve her yaş grubundan (çocuk, genç, yetişkin) adaylar cast kadromuzda yer almak üzere başvuruda bulunabilir.</p>
+          </div>
+          <div>
+            <h4 class="text-lg font-display font-bold text-white mb-2">Cinerji Yapım hangi alanlarda hizmet vermektedir?</h4>
+            <p class="text-gray-400 leading-relaxed">Ajansımız; dizi ve sinema oyunculuğu, oyuncu menajerliği, reklam çekimleri, kurumsal tanıtım filmleri, belgesel yapımı ve genel prodüksiyon hizmetleri alanlarında faaliyet göstermektedir.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <TeamMember />
+</BaseLayout>

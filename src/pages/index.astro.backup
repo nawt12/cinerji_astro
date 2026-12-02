@@ -1,0 +1,212 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroHome from "../components/HeroHome.astro";
+import CastCarousel from "../components/CastCarousel.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+---
+
+// SVG icon strings for service groups
+const icons = {
+  film: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 15.657a3.25 3.25 0 100 6.5 3.25 3.25 0 000-6.5ZM19.5 10a.75.75 0 00-.458.677l-3.506 6.5A1.875 1.875 0 0113.89 19H3.75a.75.75 0 01-.75-.75V4.875c0-.621.35-1.182.88-1.465l3.5-.656A1.875 1.875 0 0110.75 2h5.5a1.875 1.875 0 011.63.893l3.5.656a.75.75 0 01.063 1.417l-2.357 3.282a.75.75 0 00-.296 1.028l3.756 2.177c.58.336.702 1.195-.06 1.787Z" /></svg>`,
+  management: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0Zm-3 0a3 3 0 11-6 0 3 3 0 016 0Zm9 9.75a3 3 0 11-6 0 3 3 0 016 0Z" /></svg>`,
+  cast: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" /></svg>`,
+  organization: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016 2.292v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6-2.292m0-14.25v14.25" /></svg>`,
+};
+
+const base = '/tr';
+
+const serviceGroups = [
+  {
+    title: 'Film',
+    subtitle: 'Sinematik içerik üretimi',
+    icon: icons.film,
+    items: [
+      { name: 'Sinema', desc: 'Uzun metrajlı sinema filmleri ve kısametrajlı eserler', href: `${base}/hizmetlerimiz/film/sinema` },
+      { name: 'Dizi', desc: 'Web dizisi ve TV dizisi üretimi', href: `${base}/hizmetlerimiz/film/dizi` },
+      { name: 'Belgesel', desc: 'Kültürel ve kurumsal belgesel yapımları', href: `${base}/hizmetlerimiz/film/belgesel` },
+      { name: 'Reklam Filmi', desc: 'Marka reklamları ve spot filmleri', href: `${base}/hizmetlerimiz/film/reklam-filmi` },
+      { name: 'Tanıtım Filmi', desc: 'Kurumsal tanıtım ve promo içerikler', href: `${base}/hizmetlerimiz/film/tanitim-filmi` },
+    ],
+  },
+  {
+    title: 'Menajerlik',
+    subtitle: 'Sanatçı ve proje yönetimi',
+    icon: icons.management,
+    items: [
+      { name: 'Menajerlik Hizmetleri', desc: 'Sanatçı yönetimi ve kariyer danışmanlığı', href: `${base}/hizmetlerimiz/menajerlik` },
+    ],
+  },
+  {
+    title: 'Cast',
+    subtitle: 'Oyuncu ve model seçimi',
+    icon: icons.cast,
+    items: [
+      { name: 'Cast Hizmetleri', desc: 'Projenize uygun oyuncu ve model talentleri', href: `${base}/hizmetlerimiz/cast` },
+    ],
+  },
+  {
+    title: 'Organizasyon',
+    subtitle: 'Etkinlik ve premiere organizasyonu',
+    icon: icons.organization,
+    items: [
+      { name: 'Organizasyon Hizmetleri', desc: 'Premiere, garaj ve etkinlik organizasyonu', href: `${base}/hizmetlerimiz/organizasyon` },
+    ],
+  },
+];
+
+const nedenCinerjiCards = [
+  {
+    label: 'HEDEF',
+    title: 'Başarıya Giden Yol',
+    desc: 'Hedef belirlemeden geçtiği düşüncesine inanarak, hizmetlerimizin geniş kitlelere ulaşmasını hedefledik.',
+  },
+  {
+    label: 'YOLCULUK',
+    title: 'Birlikte Oluşturuyoruz',
+    desc: 'Kaliteli ve güvenilir hizmet anlayışımız ile yapımlarınızı birlikte oluşturuyoruz. Uzman kadromuzun deneyimlerinden faydalanarak ilerleyeceğiniz yolun yönünü birlikte belirliyoruz.',
+  },
+  {
+    label: 'ÇALIŞMA',
+    title: 'Profesyonel Sonuçlar',
+    desc: 'Fuarlar, katalog çekimleri, tanıtımlar ve daha birçok alanda profesyonel çalışmalarımız ile başarılı sonuçlar alıyoruz.',
+  },
+  {
+    label: 'HAYAL / GERÇEK',
+    title: 'Hayalleriniz Bizimle',
+    desc: 'Hedefimiz, oyunculuk hayali olan adaylarımızın hayallerine ortak olarak daha da büyümektir.',
+  },
+];
+---
+
+<BaseLayout frontmatter={{
+  title: "Sinematik İçerik Üretimi ve Ajans Hizmetleri | Cinerji Yapım",
+  description:
+    "Profesyonel cast, menajerlik ve prodüksiyon ajansı. Sinema, dizi, belgesel, reklam filmi ve tanıtım filmi hizmetleri. Küresel ölçekte, uzaktan çalışma kabiliyetiyle.",
+  lang: "tr",
+  pathname: "/",
+  locale: "tr",
+  image: "/images/hero-poster.jpg",
+  type: "website",
+  breadcrumbs: [{ name: "Anasayfa", url: "/" }],
+}}>
+  <WhatsAppButton />
+
+  <HeroHome
+    title="Marka Hikayelerinizi Sinematik Olağanüstülükle Anlatıyoruz"
+    subtitle="Profesyonel ve dinamik ekibimizle, kaliteyi temel ilke edinerek medya ve eğlence sektöründe başarılı projelere imza atıyoruz. Küresel ölçekte, sınırsız üretim yeteneği."
+    ctaText="Hizmetlerimizi Keşfedin"
+    ctaHref="/tr/hizmetlerimiz"
+    secondaryCtaText="Oyuncu Ol"
+    secondaryCtaHref="/tr/hizmetlerimiz/cast"
+  />
+
+  <!-- Services Grid Section -->
+  <section class="py-20 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">Hizmetlerimiz</span>
+        <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">Kapsamlı Üretim Hizmetleri</h2>
+        <p class="text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
+          Vizyonunuzu gerçekleştirecek sinema, dizi, belgesel, reklam ve tanıtım filmi üretimi ile menajerlik, cast ve organizasyon hizmetleri.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {serviceGroups.map((group) => (
+          <article class="group relative rounded-xl bg-[#111111] p-6 ring-1 ring-[#272727] transition-all duration-300 hover:shadow-[0_0_40px_-10px_rgba(220,38,38,0.3)] hover:ring-[#dc2626]/50 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-[#dc2626]">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 rounded-lg bg-[#dc2626]/10 flex items-center justify-center text-[#dc2626] group-hover:bg-[#dc2626] group-hover:text-[#050505] transition-colors duration-300" set:html={group.icon}></div>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-lg font-display font-bold text-white group-hover:text-[#dc2626] transition-colors">{group.title}</h3>
+                <p class="mt-1.5 text-sm text-gray-500 line-clamp-2">{group.subtitle}</p>
+                <ul class="mt-4 space-y-3 border-t border-[#272727]/50 pt-4">
+                  {group.items.map((item: { name: string; desc: string; href: string }) => (
+                    <li>
+                      <a
+                        href={item.href}
+                        class="flex items-start gap-3 text-sm text-gray-400 hover:text-white transition-colors duration-200 group relative after:absolute after:inset-0 focus-visible:outline-none"
+                      >
+                        <span class="flex-1 min-w-0">
+                          <span class="font-medium text-white group-hover:text-[#dc2626] transition-colors">{item.name}</span>
+                          <p class="mt-0.5 text-xs text-gray-500 line-clamp-1">{item.desc}</p>
+                        </span>
+                        <svg class="flex-shrink-0 w-4 h-4 text-gray-500 group-hover:text-[#dc2626] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Yapımlarımız Carousel Section -->
+  <section class="py-20 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Film Carousel -->
+      <CastCarousel
+        title="DESTEK VERDİĞİMİZ SİNEMA FİLMLERİ"
+        items={[
+          { src: '/images/cast/film/enes_batur_gercek_kahraman.png', alt: 'Enes Batur Gerçek Kahraman' },
+          { src: '/images/cast/film/enes_batur_hayal_gercek.png', alt: 'Enes Batur Hayal Gerçek' },
+          { src: '/images/cast/film/kafalar_karisik.png', alt: 'Kafalar Karışık' },
+          { src: '/images/cast/film/komutan.png', alt: 'Komutan' },
+          { src: '/images/cast/film/kurtlar_vadisi_gladio.png', alt: 'Kurtlar Vadisi Gladio' },
+          { src: '/images/cast/film/seflerin_sefi.png', alt: 'Seflerin Sefi' },
+          { src: '/images/cast/film/yalanci_sevgilim.png', alt: 'Yalancı Sevgilim' },
+        ]}
+      />
+
+      <!-- Series Carousel -->
+      <CastCarousel
+        title="DESTEK VERDİĞİMİZ DİZİ FİLMLER"
+        items={[
+          { src: '/images/cast/series/ada_masali.png', alt: 'Ada Masalı' },
+          { src: '/images/cast/series/akrep.png', alt: 'Akrep' },
+          { src: '/images/cast/series/alev_alev.png', alt: 'Alev Alev' },
+          { src: '/images/cast/series/arka_sokaklar.png', alt: 'Arka Sokaklar' },
+          { src: '/images/cast/series/aziz.png', alt: 'Aziz' },
+          { src: '/images/cast/series/barbaroslar.png', alt: 'Barbaroslar' },
+          { src: '/images/cast/series/bas_belasi.png', alt: 'Baş Belası' },
+          { src: '/images/cast/series/cukur.png', alt: 'Çukur' },
+          { src: '/images/cast/series/dunya_hali.png', alt: 'Dünya Hali' },
+          { src: '/images/cast/series/gonul_dagi.png', alt: 'Gönül Dağı' },
+          { src: '/images/cast/series/ikimizin_sirri.png', alt: 'İkimizin Sırrı' },
+          { src: '/images/cast/series/Kalk_Gidelim.png', alt: 'Kalk Gidelim' },
+          { src: '/images/cast/series/kalp_yarasi.png', alt: 'Kalp Yarası' },
+          { src: '/images/cast/series/kirmizi_kamyon.png', alt: 'Kırmızı Kamyon' },
+          { src: '/images/cast/series/kirmizi_oda.png', alt: 'Kırmızı Oda' },
+          { src: '/images/cast/series/menajerimi_ara.png', alt: 'Menajerimi Ara' },
+          { src: '/images/cast/series/nobet.png', alt: 'Nöbet' },
+          { src: '/images/cast/series/payitaht_abdulhamit.png', alt: 'Payitaht Abdülhamit' },
+          { src: '/images/cast/series/sadakatsiz-1.png', alt: 'Sadakatsız' },
+          { src: '/images/cast/series/savasci_kilic.png', alt: 'Savaşçı Kılıç' },
+          { src: '/images/cast/series/seksenler.png', alt: 'Seksenler' },
+          { src: '/images/cast/series/sen_cal_kapimi.png', alt: 'Sen Çal Kapımı' },
+          { src: '/images/cast/series/yargi.png', alt: 'Yargı' },
+          { src: '/images/cast/series/yer_gok_ask.png', alt: 'Yer Gök Aşk' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- Neden Cinerji? Section -->
+  <section class="py-20 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h3 class="text-2xl font-display font-bold text-white mb-12 text-center">NEDEN CİNERJİ?</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {nedenCinerjiCards.map((card) => (
+          <div class="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-6 hover:border-[#e63946]/50 transition-colors">
+            <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">{card.label}</span>
+            <h4 class="text-lg font-display font-bold text-white mb-3">{card.title}</h4>
+            <p class="text-gray-400 leading-relaxed text-sm">{card.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

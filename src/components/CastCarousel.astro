@@ -1,0 +1,163 @@
+---
+interface Props {
+  title: string;
+  items: { src: string; alt: string }[];
+}
+const { title, items } = Astro.props;
+---
+
+<div class="mb-16">
+  <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-8 text-center">{title}</h2>
+  
+  <div class="relative">
+    <!-- Navigation Arrows -->
+    <button 
+      class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 md:-translate-x-12 z-10 w-12 h-12 md:w-16 md:h-16 bg-[#0a0a0a]/80 border border-[#e63946]/50 rounded-full flex items-center justify-center text-[#e63946] hover:bg-[#e63946] hover:text-white transition-all duration-300 backdrop-blur-sm"
+      aria-label="Önceki"
+      data-carousel-prev
+    >
+      <svg class="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    
+    <button 
+      class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 md:translate-x-12 z-10 w-12 h-12 md:w-16 md:h-16 bg-[#0a0a0a]/80 border border-[#e63946]/50 rounded-full flex items-center justify-center text-[#e63946] hover:bg-[#e63946] hover:text-white transition-all duration-300 backdrop-blur-sm"
+      aria-label="Sonraki"
+      data-carousel-next
+    >
+      <svg class="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+    
+    <!-- Carousel Track -->
+    <div 
+      class="flex gap-4 overflow-x-auto scrollbar-hide pb-4 snap-x snap-mandatory"
+      data-carousel-track
+      role="region"
+      aria-label={`${title} kaydırılabilir liste`}
+    >
+      {items.map((item: { src: string; alt: string }) => (
+        <div class="flex-shrink-0 w-full sm:w-[calc(50%-1rem)] md:w-[calc(33.333%-1.5rem)] lg:w-[calc(25%-1.5rem)] snap-start">
+          <div class="group relative aspect-[2/3] rounded-xl overflow-hidden bg-[#0a0a0a] border border-[#1a1a1a] hover:border-[#e63946]/50 transition-colors duration-300">
+            <img 
+              src={item.src} 
+              alt={item.alt}
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <!-- Overlay on hover -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+              <span class="text-white text-sm md:text-base font-medium w-full truncate block">{item.alt}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  // Carousel functionality
+  document.addEventListener('DOMContentLoaded', () => {
+    /** @type {NodeListOf<HTMLElement>} */
+    const carousels = document.querySelectorAll('[data-carousel-track]');
+    
+    carousels.forEach(track => {
+      const container = track.closest('.relative');
+      /** @type {HTMLButtonElement | null} */
+      const prevBtn = container?.querySelector('[data-carousel-prev]');
+      /** @type {HTMLButtonElement | null} */
+      const nextBtn = container?.querySelector('[data-carousel-next]');
+      
+      if (!prevBtn || !nextBtn) return;
+      
+      const scrollAmount = () => {
+        /** @type {HTMLElement | null} */
+        const firstCard = track.querySelector('.flex-shrink-0');
+        if (!firstCard) return 300;
+        const gap = 16; // gap-4 = 16px
+        return firstCard.offsetWidth + gap;
+      };
+      
+      prevBtn.addEventListener('click', () => {
+        track.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+      });
+      
+      nextBtn.addEventListener('click', () => {
+        track.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+      });
+      
+      // Keyboard navigation
+      /** @param {KeyboardEvent} e */
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          track.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          track.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+        }
+      });
+      
+      // Touch/swipe support
+      let startX = 0;
+      let startScrollLeft = 0;
+      let isDown = false;
+      
+      /** @param {PointerEvent} e */
+      track.addEventListener('pointerdown', (e) => {
+        isDown = true;
+        startX = e.pageX - track.offsetLeft;
+        startScrollLeft = track.scrollLeft;
+        track.style.cursor = 'grabbing';
+      });
+      
+      track.addEventListener('pointerleave', () => {
+        isDown = false;
+        track.style.cursor = 'grab';
+      });
+      
+      track.addEventListener('pointerup', () => {
+        isDown = false;
+        track.style.cursor = 'grab';
+      });
+      
+      /** @param {PointerEvent} e */
+      track.addEventListener('pointermove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - track.offsetLeft;
+        const walk = (x - startX) * 1.5;
+        track.scrollLeft = startScrollLeft - walk;
+      });
+      
+      // Hide/show arrows based on scroll position
+      const updateArrows = () => {
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        prevBtn.style.opacity = track.scrollLeft > 10 ? '1' : '0.5';
+        prevBtn.style.pointerEvents = track.scrollLeft > 10 ? 'auto' : 'none';
+        nextBtn.style.opacity = track.scrollLeft < maxScroll - 10 ? '1' : '0.5';
+        nextBtn.style.pointerEvents = track.scrollLeft < maxScroll - 10 ? 'auto' : 'none';
+      };
+      
+      track.addEventListener('scroll', updateArrows);
+      updateArrows();
+      
+      // Initial cursor
+      track.style.cursor = 'grab';
+    });
+  });
+</script>
+
+<style>
+  /* Hide scrollbar but keep scroll functionality */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>

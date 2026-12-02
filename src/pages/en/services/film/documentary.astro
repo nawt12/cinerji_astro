@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import WhatsAppButton from '../../../../components/WhatsAppButton.astro';
+
+const base = '/en/services/film';
+---
+
+<BaseLayout frontmatter={{
+  title: 'Documentary Filming & Production Services | Cinerji Yapım Antalya, Turkey',
+  description: 'Based in Antalya, Cinerji Yapım provides documentary filming and production services—including research, Full HD and 4K shooting, voice-over, color grading, and editing—across Turkey.',
+  lang: 'en',
+  pathname: `${base}/documentary`,
+  locale: 'en',
+  breadcrumbs: [
+    { name: 'Home', url: '/en/' },
+    { name: 'Services', url: '/en/services' },
+    { name: 'Film', url: `${base}` },
+    { name: 'Documentary', url: `${base}/documentary` },
+  ],
+  meta: {
+    keywords: ['documentary filming Turkey', 'documentary production company Antalya', 'corporate documentary production', '4K documentary filming', 'Cinerji Yapım', 'video production Antalya'],
+  },
+}}>
+  <WhatsAppButton />
+  <section class="py-20 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-16">
+        <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">Film</span>
+        <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">Documentary Filming & Professional Production</h1>
+        <p class="text-lg text-gray-400 leading-relaxed">
+          The <strong>“documentation”</strong> required by science, the <strong>“aesthetics”</strong> required by art, and the <strong>“editing/narrative”</strong> required by cinema are the core elements that a documentary film brings together and unifies. Offering audiences the opportunity to gain in-depth knowledge about a subject, institution, history, or social phenomenon, documentaries serve as lasting and credible visual narratives.
+        </p>
+        <p class="text-lg text-gray-400 leading-relaxed mt-4">
+          <strong>Cinerji Yapım</strong> delivers end-to-end solutions for documentary filming&mdash;ranging from corporate history and brand documentaries to cultural, artistic, and historical projects&mdash;covering <strong>research and content planning through 4K shooting and post-production</strong>.
+        </p>
+      </div>
+
+      <div class="mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6">Documentary Production & Planning Process</h2>
+        <p class="text-lg text-gray-400 leading-relaxed mb-6">
+          Every documentary project calls for a tailored production plan shaped by the nature of its subject:
+        </p>
+        <ol class="space-y-4 text-gray-300 list-decimal list-inside">
+          <li>
+            <strong>Research & Content Design:</strong> Based on the type of documentary (corporate, historical, biographical, cultural, or industry-focused), topic research is conducted to shape the narrative voice and content structure.
+          </li>
+          <li>
+            <strong>Shooting Schedule & Budgeting:</strong> Aligned with the defined content and location requirements, an efficient shooting schedule and a clear, project-appropriate budget are established.
+          </li>
+          <li>
+            <strong>Full HD & 4K Cinematography:</strong> High-resolution filming is carried out using professional camera systems, aerial/drone coverage where needed, and deliberate lighting design.
+          </li>
+          <li>
+            <strong>Post-Production, Voice-Over & Editing:</strong> Captured footage is refined through professional voice-over or interview audio, background music scores, color grading, montage editing, and visual effects to create a finished cut ready for release.
+          </li>
+        </ol>
+      </div>
+
+      <div class="mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6">Corporate Documentaries & Brand Communication in the Digital Era</h2>
+        <p class="text-lg text-gray-400 leading-relaxed mb-4">
+          In an era where reaching audiences and consumers happens largely through digital and social channels, building a genuine connection with your audience requires <strong>a professional film</strong>.
+        </p>
+        <p class="text-lg text-gray-400 leading-relaxed mb-4">
+          Going beyond standard promotional clips, a corporate documentary or brand film acts as your most valuable showcase&mdash;telling your story with authenticity and visual polish. With a well-crafted promotional and documentary film strategy, you can expand your business network and brand reach by <strong>up to 90%</strong>.
+        </p>
+      </div>
+
+      <div class="mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6 text-center">Frequently Asked Questions</h2>
+        <dl class="space-y-8 max-w-3xl mx-auto">
+          <div>
+            <dt class="text-xl font-semibold text-white mb-2">What resolution and technical standards are used in documentary filming?</dt>
+            <dd class="text-gray-400 leading-relaxed">Documentary projects at Cinerji Yapım are filmed and edited in <strong>Full HD or 4K</strong> resolution, tailored to the technical requirements of the target release platform&mdash;whether broadcast television, digital streaming, cinema screening, or corporate events.</dd>
+          </div>
+          <div>
+            <dt class="text-xl font-semibold text-white mb-2">How are documentary shoots scheduled and budgeted?</dt>
+            <dd class="text-gray-400 leading-relaxed">The process begins with a content outline suited to the documentary&rsquo;s format and message. Shooting days, locations, equipment, and post-production needs (such as voice-over, music, and effects) are then mapped out to build a realistic schedule and budget.</dd>
+          </div>
+          <div>
+            <dt class="text-xl font-semibold text-white mb-2">Why should businesses invest in a corporate documentary?</dt>
+            <dd class="text-gray-400 leading-relaxed">Corporate documentaries present a company&rsquo;s origins, operational strengths, and real-world impact through an engaging, evidence-driven narrative, helping build audience trust on digital platforms and supporting business network growth.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="mt-16 text-center">
+        <a href="/en/contact" class="inline-block bg-[#e63946] text-[#ffffff] px-8 py-3 font-medium rounded-lg hover:bg-[#c52e3f] transition-all duration-300">
+          Get a Quote for Your Project
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

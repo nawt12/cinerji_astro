@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+
+const base = '/en';
+
+// SVG icon strings for service groups
+const icons = {
+  film: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 15.657a3.25 3.25 0 100 6.5 3.25 3.25 0 000-6.5ZM19.5 10a.75.75 0 00-.458.677l-3.506 6.5A1.875 1.875 0 0113.89 19H3.75a.75.75 0 01-.75-.75V4.875c0-.621.35-1.182.88-1.465l3.5-.656A1.875 1.875 0 0110.75 2h5.5a1.875 1.875 0 011.63.893l3.5.656a.75.75 0 01.063 1.417l-2.357 3.282a.75.75 0 00-.296 1.028l3.756 2.177c.58.336.702 1.195-.06 1.787Z" /></svg>`,
+  management: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0Zm-3 0a3 3 0 11-6 0 3 3 0 016 0Zm9 9.75a3 3 0 11-6 0 3 3 0 016 0Z" /></svg>`,
+  cast: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" /></svg>`,
+  organization: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016 2.292v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6-2.292m0-14.25v14.25" /></svg>`,
+};
+
+const serviceGroups = [
+  {
+    title: 'Film',
+    subtitle: 'Cinematic content production',
+    icon: icons.film,
+    items: [
+      { name: 'Cinema', desc: 'Feature films and short films', href: `${base}/services/film/cinema` },
+      { name: 'Series', desc: 'Web series and TV series production', href: `${base}/services/film/series` },
+      { name: 'Documentary', desc: 'Cultural and corporate documentaries', href: `${base}/services/film/documentary` },
+      { name: 'Commercial Film', desc: 'Brand commercials and spots', href: `${base}/services/film/commercial` },
+      { name: 'Promotional Film', desc: 'Corporate promo content', href: `${base}/services/film/promo` },
+    ],
+  },
+  {
+    title: 'Management',
+    subtitle: 'Artist and project management',
+    icon: icons.management,
+    items: [
+      { name: 'Management Services', desc: 'Artist management and career consulting', href: `${base}/services/management` },
+    ],
+  },
+  {
+    title: 'Cast',
+    subtitle: 'Talent and model selection',
+    icon: icons.cast,
+    items: [
+      { name: 'Cast Services', desc: 'Talent and models for your project', href: `${base}/services/cast` },
+    ],
+  },
+  {
+    title: 'Organization',
+    subtitle: 'Event and premiere organization',
+    icon: icons.organization,
+    items: [
+      { name: 'Organization Services', desc: 'Premiere, launch and event organization', href: `${base}/services/organization` },
+    ],
+  },
+];
+---
+
+<BaseLayout frontmatter={{
+  title: 'Services | Cinerji Yapım',
+  description: 'Cinerji Yapım services: Film, management, cast and organization.',
+  lang: 'en',
+  pathname: '/en/services',
+  locale: 'en',
+  breadcrumbs: [
+    { name: 'Home', url: '/en/' },
+    { name: 'Services', url: '/en/services' },
+  ],
+}}>
+  <WhatsAppButton />
+
+  <!-- Video Hero Section -->
+  <section class="relative min-h-[60vh] lg:min-h-[70vh] flex items-center justify-center overflow-hidden">
+    <!-- Video Background -->
+    <div class="absolute inset-0 -z-10" aria-hidden="true">
+      <video
+        autoplay muted loop playsinline
+        poster="/images/camera-poster.jpg"
+        preload="auto"
+        class="w-full h-full object-cover"
+      >
+        <source src="/videos/camera.webm" type="video/webm" />
+        <source src="/videos/camera.mp4" type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 bg-[#050505]/60 z-10" />
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <span class="text-[#dc2626] text-xs uppercase tracking-widest font-bold mb-3 block">Our Services</span>
+      <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">Comprehensive Production Services</h2>
+      <p class="text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
+        Cinema, series, documentary, commercial and promotional film production along with management, casting and organization services.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services Grid Section -->
+  <section class="py-20 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {serviceGroups.map((group) => (
+          <article class="group relative rounded-xl bg-[#111111] p-6 ring-1 ring-[#272727] transition-all duration-300 hover:shadow-[0_0_40px_-10px_rgba(220,38,38,0.3)] hover:ring-[#dc2626]/50 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-[#dc2626]">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 rounded-lg bg-[#dc2626]/10 flex items-center justify-center text-[#dc2626] group-hover:bg-[#dc2626] group-hover:text-[#050505] transition-colors duration-300" set:html={group.icon}></div>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-lg font-display font-bold text-white group-hover:text-[#dc2626] transition-colors">{group.title}</h3>
+                <p class="mt-1.5 text-sm text-gray-500 line-clamp-2">{group.subtitle}</p>
+                <ul class="mt-4 space-y-3 border-t border-[#272727]/50 pt-4">
+                  {group.items.map((item: { name: string; desc: string; href: string }) => (
+                    <li>
+                      <a
+                        href={item.href}
+                        class="flex items-start gap-3 text-sm text-gray-400 hover:text-white transition-colors duration-200 group relative after:absolute after:inset-0 focus-visible:outline-none"
+                      >
+                        <span class="flex-1 min-w-0">
+                          <span class="font-medium text-white group-hover:text-[#dc2626] transition-colors">{item.name}</span>
+                          <p class="mt-0.5 text-xs text-gray-500 line-clamp-1">{item.desc}</p>
+                        </span>
+                        <svg class="flex-shrink-0 w-4 h-4 text-gray-500 group-hover:text-[#dc2626] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

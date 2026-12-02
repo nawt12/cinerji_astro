@@ -1,0 +1,77 @@
+---
+// Hero Component Types & Constants
+// Cinerji Yapım - Antalya merkezli cast, menajerlik ve prodüksiyon ajansı
+// NOT: ÇIN ile hiçbir bağlantısı yoktur.
+
+export interface HeroBaseProps {
+  class?: string;
+  id?: string;
+}
+
+export interface HeroHomeProps extends HeroBaseProps {
+  variant: "home";
+  title?: string;
+  subtitle?: string;
+  ctaText?: string;
+  ctaHref?: string;
+  secondaryCtaText?: string;
+  secondaryCtaHref?: string;
+  videoSrc?: string;
+  videoPoster?: string;
+}
+
+export interface HeroPageProps extends HeroBaseProps {
+  variant: "page";
+  title: string;
+  subtitle?: string;
+  breadcrumbs?: Array<{ label: string; href: string }>;
+}
+
+export type HeroProps = HeroHomeProps | HeroPageProps;
+
+// Brand constants
+export const BRAND = {
+  name: "Cinerji Yapım",
+  tagline: "Sinematik İçerik Üretimi ve Modern Ajans Hizmetleri",
+  location: "Antalya, Türkiye",
+  services: ["Film Üretimi", "Menajerlik", "Cast", "Organizasyon"],
+  description:
+    "Antalya merkezli profesyonel ve dinamik ekibimizle, kaliteyi temel ilke edinerek medya ve eğlence sektöründe başarılı projelere imza atıyoruz.",
+} as const;
+
+// Default copy for home hero (TR)
+export const HERO_HOME_DEFAULT_TR = {
+  title: "Marka Hikayelerinizi Sinematik Olağanüstülükle Anlatıyoruz",
+  subtitle:
+    "Profesyonel ve dinamik ekibimizle, kaliteyi temel ilke edinerek medya ve eğlence sektöründe başarılı projelere imza atıyoruz.",
+  ctaText: "Hizmetlerimizi İnceleyin",
+  ctaHref: "/tr/hizmetlerimiz",
+  secondaryCtaText: "Oyuncu Ol",
+  secondaryCtaHref: "/tr/hizmetlerimiz/cast",
+};
+
+// Default copy for home hero (EN)
+export const HERO_HOME_DEFAULT_EN = {
+  title: "We Tell Your Brand Stories with Cinematic Excellence",
+  subtitle:
+    "With our professional and dynamic team, we sign successful projects in the media and entertainment industry, making quality our fundamental principle.",
+  ctaText: "Explore Our Services",
+  ctaHref: "/en/services",
+  secondaryCtaText: "Casting",
+  secondaryCtaHref: "/en/services/cast",
+};
+---
+
+<!-- 
+  Hero Component Library
+  
+  Usage:
+  - import { HeroHome, HeroPage, HeroCTA, BRAND } from './Hero.astro'
+  - veya doğrudan component import: import HeroHome from './HeroHome.astro'
+  
+  Components:
+  - HeroHome.astro    → Anasayfa hero (video bg + CTA)
+  - HeroPage.astro    → Alt sayfalar (breadcrumb + title)
+  - HeroCTA.astro     → Reusable CTA section
+  - Hero.astro        → Types, constants, defaults
+-->

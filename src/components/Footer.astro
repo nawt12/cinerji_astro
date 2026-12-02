@@ -1,0 +1,22 @@
+---
+import FooterBrand from "./FooterBrand.astro";
+import FooterLinks from "./FooterLinks.astro";
+import FooterContact from "./FooterContact.astro";
+import FooterSocial from "./FooterSocial.astro";
+import FooterBottom from "./FooterBottom.astro";
+
+const currentPath = new URL(Astro.url).pathname;
+const isEn = currentPath.startsWith("/en");
+---
+
+<footer class="bg-[#0a0a0a] text-gray-300 pt-16 pb-8 border-t border-[#272727]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+      <FooterBrand />
+      <FooterLinks isEn={isEn} />
+      <FooterContact isEn={isEn} />
+      <FooterSocial isEn={isEn} />
+    </div>
+    <FooterBottom />
+  </div>
+</footer>

@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import WhatsAppButton from '../../../../components/WhatsAppButton.astro';
+
+const base = '/en/services/film';
+---
+
+<BaseLayout frontmatter={{
+  title: 'Commercial Film Production & Corporate Promo Videos | Cinerji Yapım Antalya, Turkey',
+  description: 'Cinerji Yapım delivers high-impact commercial film production in Antalya and across Turkey—covering concept development, target audience analysis, live-action or 2D motion graphics production, and post-production.',
+  lang: 'en',
+  pathname: `${base}/commercial`,
+  locale: 'en',
+  breadcrumbs: [
+    { name: 'Home', url: '/en/' },
+    { name: 'Services', url: '/en/services' },
+    { name: 'Film', url: `${base}` },
+    { name: 'Commercial', url: `${base}/commercial` },
+  ],
+  meta: {
+    keywords: ['commercial film production Turkey', 'commercial video production Antalya', 'corporate promotional video', 'production agency Antalya', '2D motion graphics', 'testimonial video production', 'Cinerji Yapım'],
+  },
+}}>
+  <WhatsAppButton />
+  <section class="py-20 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-16">
+        <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">Film</span>
+        <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">Commercial Film Production & Creative Video Services</h1>
+        <p class="text-lg text-gray-400 leading-relaxed">
+          A <strong>commercial film</strong> is a high-impact video production designed to effectively showcase the mission, vision, corporate values, and products of brands, institutions, and companies. Today, maintaining a strong presence across both traditional broadcast television and digital media platforms is a key driver of business success.
+        </p>
+        <p class="text-lg text-gray-400 leading-relaxed mt-4">
+          Campaigns supported by well-crafted advertising strategies and creative video content maximize impact on your target audience while actively generating new prospective customers. <strong>Cinerji Yapım</strong>, backed by its specialized creative and technical team, elevates your brand or products through visually compelling commercial films&mdash;delivering a client-focused experience that builds the strongest communication bridge with your audience.
+        </p>
+      </div>
+
+      <div class="mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6">Commercial Film Production Stages</h2>
+        <p class="text-lg text-gray-400 leading-relaxed mb-6">
+          We manage every commercial production project across three transparent, results-driven stages:
+        </p>
+        <ol class="space-y-4 text-gray-300 list-decimal list-inside">
+          <li>
+            <strong>Pre-Production (Briefing & Concept Development):</strong> Based on a detailed client brief, our team initiates creative concept development. Following thorough target audience analysis by our creative staff, we move into scriptwriting and copywriting.
+          </li>
+          <li>
+            <strong>Production (Filming & Visual Creation):</strong> Once corporate approval is secured, production begins according to project needs&mdash;encompassing live-action filming, authentic <strong>testimonial shoots</strong>, or custom <strong>2D motion graphics</strong> design.
+          </li>
+          <li>
+            <strong>Post-Production (Editing, Montage & Delivery):</strong> Following filming and visual production, our post-production specialists complete editing, montage, color grading, and sound design&mdash;delivering the final project in broadcast- and web-ready formats upon full client satisfaction.
+          </li>
+        </ol>
+      </div>
+
+      <div class="mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6">Advantages of Producing Your Commercial with Cinerji Yapım</h2>
+        <ul class="space-y-4 text-gray-300 list-disc list-inside">
+          <li><strong>Audience-Driven Storytelling:</strong> Original scripts and creative concepts tailored to your brand identity and audience expectations.</li>
+          <li><strong>Broadcast & Digital Platform Readiness:</strong> Full delivery optimized for television broadcast standards alongside custom resolutions and aspect ratios for YouTube, Instagram, LinkedIn, and corporate websites.</li>
+          <li><strong>Flexible Filming & Animation Formats:</strong> Tailored solutions ranging from live-action commercials with professional actors and product showcases to 2D motion graphics and executive or customer testimonials.</li>
+          <li><strong>Antalya & Nationwide Production Capabilities:</strong> Fast, high-caliber production powered by Antalya&rsquo;s diverse filming locations and professional studio infrastructure.</li>
+        </ul>
+      </div>
+
+      <div class="mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6 text-center">Frequently Asked Questions</h2>
+        <dl class="space-y-8 max-w-3xl mx-auto">
+          <div>
+            <dt class="text-xl font-semibold text-white mb-2">What are the stages of commercial film production?</dt>
+            <dd class="text-gray-400 leading-relaxed">Commercial production consists of three core stages: <strong>Pre-production</strong> (client briefing, concept development, audience analysis, and scriptwriting), <strong>production</strong> (live-action filming, 2D motion graphics, or testimonial shoots following corporate approval), and <strong>post-production</strong> (editing, montage, and final delivery).</dd>
+          </div>
+          <div>
+            <dt class="text-xl font-semibold text-white mb-2">Which production techniques can be used in a commercial film?</dt>
+            <dd class="text-gray-400 leading-relaxed">Depending on your campaign objectives, we utilize live-action filming with professional actors, product showcase shoots, authentic customer <strong>testimonial videos</strong>, and <strong>2D motion graphics</strong> animation.</dd>
+          </div>
+          <div>
+            <dt class="text-xl font-semibold text-white mb-2">Where can the completed commercial films be broadcast or published?</dt>
+            <dd class="text-gray-400 leading-relaxed">Commercial films produced by Cinerji Yapım are delivered in formats optimized for national and regional television channels, social media and digital ad platforms (YouTube, Instagram, Google Ads), and corporate websites.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="mt-16 text-center">
+        <a href="/en/contact" class="inline-block bg-[#e63946] text-[#ffffff] px-8 py-3 font-medium rounded-lg hover:bg-[#c52e3f] transition-all duration-300">
+          Get a Quote for Your Project
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

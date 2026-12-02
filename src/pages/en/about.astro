@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import TeamMember from '../../components/TeamMember.astro';
+---
+
+<BaseLayout frontmatter={{
+  title: 'About Cinerji Yapım | Antalya Casting Agency, Management and Production',
+  description: 'Antalya-based Cinerji Yapım offers professional casting, management and production services for series, cinema, commercial and promotional film projects.',
+  lang: 'en',
+  pathname: '/en/about',
+  locale: 'en',
+  breadcrumbs: [
+    { name: 'Home', url: '/en/' },
+    { name: 'About Us', url: '/en/about' },
+  ],
+}}>
+  <WhatsAppButton />
+  <section class="py-20 bg-[#050505]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">About Us</span>
+        <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6 section-title">About Cinerji Yapım</h2>
+        <p class="text-lg text-gray-400 max-w-xl mx-auto leading-relaxed">
+          Cinerji Yapım is <strong>an Antalya-based casting, management and production agency</strong> with a professional and dynamic team, signing successful projects in the media and entertainment industry while prioritizing quality as its core principle.
+        </p>
+      </div>
+
+      <div class="mb-16">
+        <h3 class="text-2xl font-display font-bold text-white mb-6">Talent Management and Actor Development</h3>
+        <p class="text-lg text-gray-400 leading-relaxed mb-6">
+          Within our organization, we have trained actors from different cultures and achieved success that made their names spoken about in the sector, and we continue to grow with this vision. By offering opportunities to actor candidates from <strong>every age group</strong>, we ensure their inclusion in our extensive casting pool.
+        </p>
+        <p class="text-lg text-gray-400 leading-relaxed mb-6">
+          Our quality and reliable service approach has brought us into the ranks of institutions that make a difference in the sector. Partnering with you on your career journey to evaluate your talents specific to the world of cinema and television in the most accurate way; we work meticulously to support the steps you will take and the training you will receive so that you can take your place among the successful actors of the future.
+        </p>
+      </div>
+
+      <div class="mb-16">
+        <h3 class="text-2xl font-display font-bold text-white mb-6">Our Service Areas and Production Solutions</h3>
+        <p class="text-lg text-gray-400 leading-relaxed mb-6">
+          Based in <strong>Antalya</strong>, our agency's professional guidance allows you to confidently take your first step into the acting profession. As Cinerji Yapım, we do not limit our activities to series and cinema films; we produce comprehensive solutions for the different needs of the media sector:
+        </p>
+        <ul class="space-y-4 text-gray-400 leading-relaxed list-disc pl-6 mb-6">
+          <li><strong>Casting Agency Services:</strong> Casting actors of all ages and profiles for series, cinema, commercial and music video projects.</li>
+          <li><strong>Actor Management:</strong> Career planning, project guidance and professional representation processes.</li>
+          <li><strong>Production and Filming Services:</strong> End-to-end production support for commercial shoots, corporate promotional films and documentary projects.</li>
+        </ul>
+      </div>
+
+      <div class="mb-16">
+        <p class="text-lg text-gray-400 leading-relaxed">
+          Together with our growing creative family, we continue to open new doors for talented candidates and continue to provide high-standard production services to brands and producers.
+        </p>
+      </div>
+
+      <!-- WHY CİNERJİ? Section from old site -->
+      <div class="mb-16">
+        <h3 class="text-2xl font-display font-bold text-white mb-6 text-center">WHY CİNERJİ?</h3>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-6 hover:border-[#e63946]/50 transition-colors">
+            <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">TARGET</span>
+            <h4 class="text-lg font-display font-bold text-white mb-3">The Path to Success</h4>
+            <p class="text-gray-400 leading-relaxed text-sm">Believing that the road to success passes through goal setting, we aimed for our services to reach wide audiences.</p>
+          </div>
+          <div class="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-6 hover:border-[#e63946]/50 transition-colors">
+            <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">JOURNEY</span>
+            <h4 class="text-lg font-display font-bold text-white mb-3">Creating Together</h4>
+            <p class="text-gray-400 leading-relaxed text-sm">With our quality and reliable service approach, we create your productions together. Benefiting from our expert team's experience, we determine the direction of your path together.</p>
+          </div>
+          <div class="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-6 hover:border-[#e63946]/50 transition-colors">
+            <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">WORK</span>
+            <h4 class="text-lg font-display font-bold text-white mb-3">Professional Results</h4>
+            <p class="text-gray-400 leading-relaxed text-sm">We achieve successful results with our professional work in fairs, catalog shoots, promotions and many other areas.</p>
+          </div>
+          <div class="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-6 hover:border-[#e63946]/50 transition-colors">
+            <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">IMAGINE / REALITY</span>
+            <h4 class="text-lg font-display font-bold text-white mb-3">Your Dreams, Our Mission</h4>
+            <p class="text-gray-400 leading-relaxed text-sm">Our goal is to become a partner in the dreams of our candidates who dream of acting.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-8 md:p-12 mt-16">
+        <h3 class="text-xl font-display font-bold text-white mb-6">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-lg font-display font-bold text-white mb-2">Where does Cinerji Yapım operate?</h4>
+            <p class="text-gray-400 leading-relaxed">Cinerji Yapım's headquarters is located in Antalya; however, it provides casting and production support for series, cinema, commercial and production projects at local and national levels.</p>
+          </div>
+          <div>
+            <h4 class="text-lg font-display font-bold text-white mb-2">Who can apply to Cinerji Yapım?</h4>
+            <p class="text-gray-400 leading-relaxed">Candidates from all age groups (children, youth, adults) with different cultures who aim for acting can apply to join our casting pool.</p>
+          </div>
+          <div>
+            <h4 class="text-lg font-display font-bold text-white mb-2">In which areas does Cinerji Yapım provide services?</h4>
+            <p class="text-gray-400 leading-relaxed">Our agency operates in the fields of series and cinema acting, actor management, commercial shoots, corporate promotional films, documentary production and general production services.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <TeamMember />
+</BaseLayout>

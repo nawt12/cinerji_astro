@@ -1,0 +1,45 @@
+---
+const locales = [
+  { code: 'tr', label: 'TR', path: '' },
+  { code: 'en', label: 'EN', path: '/en' },
+];
+
+const currentPath = new URL(Astro.url).pathname;
+const currentLocaleCode = currentPath.startsWith('/en/') || currentPath === '/en' ? 'en' : 'tr';
+---
+
+<div class="flex items-center gap-1">
+  <span class="text-xs font-medium text-gray-500 uppercase tracking-wider">Dil:</span>
+  <div class="relative inline-block">
+    <button
+      class="flex items-center gap-2 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-cinerji-500"
+      aria-label="Dil seç"
+    >
+      {currentLocaleCode.toUpperCase()} <span class="ml-1 text-gray-400">▾</span>
+    </button>
+    <div class="absolute right-0 mt-1 w-16 bg-white border border-gray-200 rounded-md shadow-lg py-1 hidden group-hover:block z-50">
+      {locales.map((locale) => (
+        <a
+          href={
+            locale.code === currentLocaleCode
+              ? currentPath
+              : locale.code === 'en'
+                ? currentPath === '/'
+                  ? '/en'
+                  : '/en' + currentPath.replace(/^\/tr\//, '')
+                : currentPath.replace(/^\/en/, '') || '/'
+          }
+          class={`block px-3 py-1.5 text-xs ${currentLocaleCode === locale.code ? 'bg-cinerji-500 text-white' : 'text-gray-600 hover:bg-gray-100'} transition-colors`}
+        >
+          {locale.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  :global(.hidden) {
+    display: none;
+  }
+</style>

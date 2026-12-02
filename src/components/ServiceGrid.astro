@@ -1,0 +1,62 @@
+---
+import ServiceCard from './ServiceCard.astro';
+
+interface Props {
+  services?: Array<{ title: string; subtitle: string; icon?: string; image?: string; href?: string }>;
+}
+const { services = [] as Array<{ title: string; subtitle: string; icon?: string; image?: string; href?: string }> } = Astro.props;
+
+const defaultServices = [
+  {
+    title: 'Film Üretimi',
+    subtitle: 'Sinema, dizi, belgesel, reklam ve tanıtım filmi',
+    icon: '🎬',
+    href: '/tr/hizmetlerimiz',
+  },
+  {
+    title: 'Menajerlik',
+    subtitle: 'Sanatçı ve proje yönetimi',
+    icon: '🎭',
+    href: '/tr/hizmetlerimiz/menajerlik',
+  },
+  {
+    title: 'Cast',
+    subtitle: 'Oyuncu ve model seçimi',
+    icon: '🎯',
+    href: '/tr/hizmetlerimiz/cast',
+  },
+  {
+    title: 'Organizasyon',
+    subtitle: 'Premiere ve etkinlik organizasyonu',
+    icon: '🎪',
+    href: '/tr/hizmetlerimiz/organizasyon',
+  },
+];
+
+const items = services.length > 0 ? services : defaultServices;
+---
+
+<section class="py-24 bg-[#050505] border-t border-[#1a1a1a]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-20">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-[#e63946]/10 text-[#e63946] text-xs font-medium uppercase tracking-widest mb-6 backdrop-blur-sm border border-[#e63946]/20">
+        Hizmetlerimiz
+      </span>
+      <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-8 section-title">Kapsamlı Üretim Hizmetleri</h2>
+      <p class="text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
+        Vizyonunuzu gerçekleştirecek sinema, dizi, belgesel, reklam ve tanıtım filmi üretimi ile menajerlik, cast ve organizasyon hizmetleri.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {items.map((service: { title: string; subtitle: string; icon?: string; image?: string; href?: string }) => (
+        <ServiceCard
+          title={service.title}
+          subtitle={service.subtitle}
+          icon={service.icon}
+          image={service.image}
+          href={service.href}
+        />
+      ))}
+    </div>
+  </div>
+</section>

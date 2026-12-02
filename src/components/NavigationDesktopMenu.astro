@@ -1,0 +1,341 @@
+---
+interface MegaMenuColumn {
+  title: string;
+  items: Array<{ label: string; href: string; description?: string; featured?: boolean }>;
+}
+
+interface MegaMenuData {
+  columns: MegaMenuColumn[];
+  columnCount: 1 | 2 | 3;
+}
+
+interface NavItem {
+  href: string;
+  label: string;
+  megaMenu?: MegaMenuData;
+}
+
+interface Props {
+  navItems: NavItem[];
+  currentPath: string;
+  isEn: boolean;
+}
+
+const { navItems, currentPath, isEn: _isEn } = Astro.props;
+
+// Normalize paths for comparison (remove trailing slashes)
+const normalizePath = (path: string) => path.replace(/\/$/, "") || "/";
+const currentPathNorm = normalizePath(currentPath);
+
+// Check if current path is under a parent route (for nested pages)
+const isActiveRoute = (href: string) => {
+  const normHref = normalizePath(href);
+  if (normHref === "/") return currentPathNorm === "/";
+  return currentPathNorm === normHref || currentPathNorm.startsWith(normHref + "/");
+};
+
+// Column layout classes
+const columnLayouts = {
+  1: "grid-cols-1",
+  2: "grid-cols-1 md:grid-cols-2",
+  3: "grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
+} as const;
+---
+
+<div class="hidden md:flex items-center gap-1 text-sm font-medium uppercase tracking-widest" role="menubar">
+  {navItems.map((item: NavItem, itemIndex: number) => {
+    const isActive = isActiveRoute(item.href);
+    const baseClass = "flex items-center gap-1.5 px-3 py-2.5 transition-colors duration-300 rounded-md relative";
+    const activeClass = "text-[#e63946] bg-[#e63946/15]";
+    const inactiveClass = "text-gray-300 hover:text-white hover:bg-[#e63946/10]";
+    const hasMega = !!item.megaMenu;
+    
+    // Unique IDs for ARIA pairing
+    const triggerId = hasMega ? `mega-trigger-${itemIndex}` : undefined;
+    const panelId = hasMega ? `mega-panel-${itemIndex}` : undefined;
+    
+    return (
+      <li class="menu-item relative" role="none">
+        <a
+          href={item.href}
+          class={`${baseClass} ${isActive ? activeClass : inactiveClass} ${hasMega ? "pr-8" : ""}`}
+          role="menuitem"
+          aria-haspopup={hasMega ? "true" : "false"}
+          aria-expanded="false"
+          id={hasMega ? triggerId : undefined}
+          aria-controls={hasMega ? panelId : undefined}
+          data-mega-menu-trigger={hasMega ? "true" : undefined}
+          data-mega-menu-index={hasMega ? itemIndex : undefined}
+        >
+          {item.label}
+          {hasMega && (
+            <svg class="w-4 h-4 ml-1 inline align-[-1px] transition-transform duration-300 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          )}
+        </a>
+        {/* Hover bridge - fills gap between menu item and mega menu */}
+        {hasMega && (
+          <div 
+            class="mega-menu-bridge fixed left-0 right-0 z-[9998] pointer-events-none" 
+            style="top: calc(var(--header-height, 80px) - 4px); height: 8px;" 
+            aria-hidden="true" 
+            data-mega-menu-bridge={itemIndex}
+          />
+        )}
+        {hasMega && item.megaMenu && (
+          <div 
+            id={panelId}
+            class="mega-menu fixed left-0 right-0 bg-[#050505] border-t border-[#e63946]/20 shadow-[0_25px_50px_rgba(0,0,0,0.9)] z-[9999]" 
+            role="menu" 
+            aria-labelledby={triggerId}
+            style="top: calc(var(--header-height, 80px) - 4px);"
+            data-mega-menu-panel={itemIndex}
+            hidden
+          >
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+              <div class={`grid gap-6 ${columnLayouts[item.megaMenu.columnCount]}`}>
+              {item.megaMenu.columns.map((column, colIndex) => (
+                <div class="mega-menu-column" data-col={colIndex}>
+                  <h3 class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 pb-2 border-b border-[#1a1a1a]">{column.title}</h3>
+                  <ul class="space-y-2" role="list">
+                    {column.items.map((menuItem, itemIndex) => (
+                      <li data-item={itemIndex}>
+                        <a
+                          href={menuItem.href}
+                          class={`block px-2 py-2 rounded transition-all duration-200 ${menuItem.featured ? "bg-[#e63946]/10 text-[#e63946] font-medium" : "text-gray-400 hover:text-white hover:bg-[#e63946/10] hover:pl-1"}`}
+                          role="menuitem"
+                        >
+                          {menuItem.label}
+                          {menuItem.description && !menuItem.featured && (
+                            <span class="block text-[11px] text-gray-500 mt-0.5">{menuItem.description}</span>
+                          )}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </li>
+    );
+  })}
+</div>
+
+<style>
+  /* Mega menu base state - hidden by default */
+  .mega-menu {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  }
+  
+  /* Open state - controlled by JS */
+  .mega-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  
+  /* Bridge element - fills gap between menu item and mega menu */
+  .mega-menu-bridge {
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 8px;
+    top: calc(var(--header-height, 80px) - 4px);
+    z-index: 9998;
+    pointer-events: none;
+    background: transparent;
+  }
+  
+  /* Bridge active when menu is open */
+  .mega-menu-bridge.is-active {
+    pointer-events: auto;
+  }
+  
+  /* Rotate chevron when open */
+  .menu-item.is-open [data-mega-menu-trigger] svg {
+    transform: rotate(180deg);
+  }
+  
+  /* Featured item hover */
+  .mega-menu-column a[class*="featured"]:hover {
+    background-color: #e63946 !important;
+    color: white !important;
+  }
+  
+  /* Column divider for multi-column */
+  @media (min-width: 768px) {
+    .mega-menu.grid-cols-2 > *:not(:last-child),
+    .mega-menu.lg\:grid-cols-3 > *:not(:last-child) {
+      border-r: 1px solid #1a1a1a;
+      padding-r: 1.5rem;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .mega-menu.lg\:grid-cols-3 > *:nth-child(3n) {
+      border-r: none;
+      padding-r: 0;
+    }
+  }
+  
+  /* Focus visible styles for keyboard navigation */
+  .mega-menu a:focus-visible,
+  [data-mega-menu-trigger]:focus-visible {
+    outline: 2px solid #e63946;
+    outline-offset: 2px;
+  }
+  
+  /* High contrast mode support */
+  @media (forced-colors: active) {
+    .mega-menu {
+      border: 2px solid CanvasText;
+    }
+    .mega-menu a:focus-visible,
+    [data-mega-menu-trigger]:focus-visible {
+      outline: 2px solid CanvasText;
+    }
+  }
+</style>
+
+<script is:inline>
+  class MegaMenuController {
+    constructor() {
+      this.triggers = [];
+      this.panels = [];
+      this.bridges = [];
+      this.openIndex = null;
+      this.hoverTimer = null;
+      this.leaveTimer = null;
+      this.HOVER_INTENT_DELAY = 100;
+      this.HOVER_LEAVE_DELAY = 150;
+      this.init();
+    }
+
+    init() {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => this.setup());
+      } else {
+        this.setup();
+      }
+    }
+
+    setup() {
+      this.triggers = Array.from(document.querySelectorAll('[data-mega-menu-trigger]'));
+      this.panels = Array.from(document.querySelectorAll('[data-mega-menu-panel]'));
+      this.bridges = Array.from(document.querySelectorAll('[data-mega-menu-bridge]'));
+      if (this.triggers.length === 0) return;
+      this.bindEvents();
+    }
+
+    bindEvents() {
+      this.triggers.forEach((trigger, index) => {
+        trigger.addEventListener('mouseenter', () => this.handleMouseEnter(index));
+        trigger.addEventListener('mouseleave', () => this.handleMouseLeave(index));
+        trigger.addEventListener('focus', () => this.handleFocus(index));
+        trigger.addEventListener('click', (e) => this.handleClick(e, index));
+        trigger.addEventListener('keydown', (e) => this.handleTriggerKeydown(e, index));
+      });
+      this.panels.forEach((panel, index) => {
+        panel.addEventListener('mouseenter', () => this.handlePanelMouseEnter(index));
+        panel.addEventListener('mouseleave', () => this.handlePanelMouseLeave(index));
+        panel.addEventListener('keydown', (e) => this.handlePanelKeydown(e, index));
+        panel.addEventListener('focusin', () => this.handlePanelFocusIn(index));
+        panel.addEventListener('focusout', () => this.handlePanelFocusOut(index));
+      });
+      this.bridges.forEach((bridge, index) => {
+        bridge.addEventListener('mouseenter', () => this.handleBridgeMouseEnter(index));
+        bridge.addEventListener('mouseleave', () => this.handleBridgeMouseLeave(index));
+      });
+      document.addEventListener('click', (e) => this.handleDocumentClick(e));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && this.openIndex !== null) {
+          this.close(this.openIndex);
+          this.triggers[this.openIndex]?.focus();
+        }
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth < 768 && this.openIndex !== null) this.close(this.openIndex);
+      });
+    }
+
+    handleMouseEnter(index) { this.clearTimers(); this.hoverTimer = setTimeout(() => this.open(index), this.HOVER_INTENT_DELAY); }
+    handleMouseLeave(index) { this.clearTimers(); this.leaveTimer = setTimeout(() => { if (!this.isHoveringPanelOrBridge(index)) this.close(index); }, this.HOVER_LEAVE_DELAY); }
+    handlePanelMouseEnter(index) { this.clearTimers(); }
+    handlePanelMouseLeave(index) { this.leaveTimer = setTimeout(() => { if (!this.isHoveringTriggerOrBridge(index)) this.close(index); }, this.HOVER_LEAVE_DELAY); }
+    handleBridgeMouseEnter(index) { this.clearTimers(); }
+    handleBridgeMouseLeave(index) { this.leaveTimer = setTimeout(() => { if (!this.isHoveringTriggerOrPanel(index)) this.close(index); }, this.HOVER_LEAVE_DELAY); }
+    handleFocus(index) { this.clearTimers(); this.open(index); }
+    handlePanelFocusIn(index) { this.clearTimers(); }
+    handlePanelFocusOut(index) { setTimeout(() => { const p = this.panels[index]; if (p && !p.contains(document.activeElement) && !this.isHoveringTriggerOrBridge(index)) this.close(index); }, 0); }
+    handleClick(e, index) { if (this.openIndex === index) return; e.preventDefault(); e.stopPropagation(); this.open(index); }
+    handleDocumentClick(e) { if (this.openIndex === null) return; const t = this.triggers[this.openIndex], p = this.panels[this.openIndex]; if (t && p && !t.contains(e.target) && !p.contains(e.target)) this.close(this.openIndex); }
+
+    handleTriggerKeydown(e, index) {
+      switch (e.key) {
+        case 'Enter':
+        case ' ': e.preventDefault(); if (this.openIndex === index) this.close(index); else { this.open(index); this.focusFirstPanelItem(index); } break;
+        case 'ArrowDown': e.preventDefault(); this.open(index); this.focusFirstPanelItem(index); break;
+        case 'ArrowRight': e.preventDefault(); this.openNextTrigger(index); break;
+        case 'ArrowLeft': e.preventDefault(); this.openPrevTrigger(index); break;
+        case 'Escape': this.close(index); break;
+      }
+    }
+
+    handlePanelKeydown(e, index) {
+      const links = this.getPanelLinks(index);
+      if (links.length === 0) return;
+      const currentIndex = links.findIndex(l => l === document.activeElement);
+      switch (e.key) {
+        case 'ArrowDown': e.preventDefault(); this.focusLink(links, currentIndex + 1); break;
+        case 'ArrowUp': e.preventDefault(); this.focusLink(links, currentIndex - 1); break;
+        case 'ArrowRight': e.preventDefault(); this.focusNextColumnItem(index, currentIndex); break;
+        case 'ArrowLeft': e.preventDefault(); this.focusPrevColumnItem(index, currentIndex); break;
+        case 'Home': e.preventDefault(); links[0]?.focus(); break;
+        case 'End': e.preventDefault(); links[links.length - 1]?.focus(); break;
+        case 'Escape': e.preventDefault(); this.close(index); this.triggers[index]?.focus(); break;
+        case 'Tab': setTimeout(() => { if (!this.panels[index]?.contains(document.activeElement)) this.close(index); }, 0); break;
+      }
+    }
+
+    open(index) {
+      if (this.openIndex === index) return;
+      if (this.openIndex !== null) this.close(this.openIndex);
+      this.openIndex = index;
+      const trigger = this.triggers[index], panel = this.panels[index], bridge = this.bridges[index];
+      if (trigger) { trigger.setAttribute('aria-expanded', 'true'); trigger.closest('.menu-item')?.classList.add('is-open'); }
+      if (panel) { panel.hidden = false; panel.offsetHeight; panel.classList.add('is-open'); }
+      if (bridge) bridge.classList.add('is-active');
+    }
+
+    close(index) {
+      if (this.openIndex !== index) return;
+      const trigger = this.triggers[index], panel = this.panels[index], bridge = this.bridges[index];
+      if (trigger) { trigger.setAttribute('aria-expanded', 'false'); trigger.closest('.menu-item')?.classList.remove('is-open'); }
+      if (panel) { panel.classList.remove('is-open'); setTimeout(() => { if (this.openIndex !== index) return; panel.hidden = true; }, 200); }
+      if (bridge) bridge.classList.remove('is-active');
+      this.openIndex = null;
+    }
+
+    openNextTrigger(i) { const n = (i + 1) % this.triggers.length; if (this.triggers[n]?.hasAttribute('data-mega-menu-trigger')) { this.open(n); this.triggers[n].focus(); } }
+    openPrevTrigger(i) { const n = (i - 1 + this.triggers.length) % this.triggers.length; if (this.triggers[n]?.hasAttribute('data-mega-menu-trigger')) { this.open(n); this.triggers[n].focus(); } }
+    focusFirstPanelItem(index) { this.getPanelLinks(index)[0]?.focus(); }
+    getPanelLinks(index) { const p = this.panels[index]; return p ? Array.from(p.querySelectorAll('a[role="menuitem"]')) : []; }
+    focusLink(links, i) { if (i >= 0 && i < links.length) links[i].focus(); else if (i < 0) links[links.length - 1]?.focus(); else links[0]?.focus(); }
+    focusNextColumnItem(pIndex, cIndex) { const p = this.panels[pIndex]; if (!p) return; const cols = p.querySelectorAll('.mega-menu-column'), cc = Math.floor(cIndex / 5), nc = cols[cc + 1]; if (nc) nc.querySelector('a[role="menuitem"]')?.focus(); }
+    focusPrevColumnItem(pIndex, cIndex) { const p = this.panels[pIndex]; if (!p) return; const cols = p.querySelectorAll('.mega-menu-column'), cc = Math.floor(cIndex / 5), pc = cols[cc - 1]; if (pc) pc.querySelector('a[role="menuitem"]')?.focus(); }
+    clearTimers() { if (this.hoverTimer) { clearTimeout(this.hoverTimer); this.hoverTimer = null; } if (this.leaveTimer) { clearTimeout(this.leaveTimer); this.leaveTimer = null; } }
+    isHoveringTriggerOrBridge(i) { const t = this.triggers[i], b = this.bridges[i]; return (t && t.matches(':hover')) || (b && b.matches(':hover')); }
+    isHoveringPanelOrBridge(i) { const p = this.panels[i], b = this.bridges[i]; return (p && p.matches(':hover')) || (b && b.matches(':hover')); }
+    isHoveringTriggerOrPanel(i) { const t = this.triggers[i], p = this.panels[i]; return (t && t.matches(':hover')) || (p && p.matches(':hover')); }
+  }
+  new MegaMenuController();
+</script>

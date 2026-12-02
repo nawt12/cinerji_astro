@@ -1,0 +1,84 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SEOHead from '../components/SEOHead.astro';
+import '../styles/global.css';
+
+interface Props {
+  frontmatter?: {
+    title?: string;
+    description?: string;
+    lang?: string;
+    pathname?: string;
+    locale?: 'tr' | 'en';
+    image?: string;
+    type?: 'website' | 'article';
+    breadcrumbs?: Array<{ name: string; url: string }>;
+    meta?: {
+      keywords?: string[];
+    };
+  };
+}
+
+const { frontmatter } = Astro.props;
+const pageTitle = frontmatter?.title || 'Cinerji Yapım';
+const pageDescription = frontmatter?.description || 'Modern üretim ve ajans hizmetleri';
+const pageLang = frontmatter?.lang || 'tr';
+const pageLocale = frontmatter?.locale || 'tr';
+const pagePathname = frontmatter?.pathname || Astro.url.pathname;
+const pageImage = frontmatter?.image;
+const pageType = frontmatter?.type || 'website';
+const pageBreadcrumbs = frontmatter?.breadcrumbs;
+const pageKeywords = frontmatter?.meta?.keywords;
+---
+
+<!DOCTYPE html>
+<html lang={pageLang}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEOHead
+      title={pageTitle}
+      description={pageDescription}
+      pathname={pagePathname}
+      locale={pageLocale}
+      image={pageImage}
+      type={pageType}
+      breadcrumbs={pageBreadcrumbs}
+      keywords={pageKeywords}
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#050505] text-white antialiased selection:bg-[#e63946] selection:text-[#ffffff]">
+    <Header />
+    <main><slot /></main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+  :global(body) {
+    background-color: #050505;
+    color: #ffffff;
+  }
+  :global(h1), :global(h2), :global(h3), :global(h4), :global(h5), :global(h6) {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.2;
+  }
+  :global(.section-title) {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+  :global(.text-display) {
+    font-family: 'Inter', sans-serif;
+  }
+</style>

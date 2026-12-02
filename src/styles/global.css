@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cinerji-50: #f0f9ff;
+  --color-cinerji-100: #e0f2fe;
+  --color-cinerji-500: #0ea5e9;
+  --color-cinerji-600: #0284c7;
+  --color-cinerji-900: #0c4a6e;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Playfair Display', serif;
+
+  --animate-fade-in: fadeIn 0.5s ease-out forwards;
+  --animate-slide-up: slideUp 0.6s ease-out forwards;
+
+  @keyframes fadeIn {
+    0% { opacity: 0 }
+    100% { opacity: 1 }
+  }
+  @keyframes slideUp {
+    0% { transform: translateY(20px); opacity: 0 }
+    100% { transform: translateY(0); opacity: 1 }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #ffffff;
+    background-color: #050505;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    background-color: #e63946;
+    color: #ffffff;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary:hover {
+    background-color: #c52e3f;
+    box-shadow: 0 0 15px rgba(230, 57, 70, 0.4);
+  }
+  .btn-primary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #e63946, 0 0 0 4px #050505;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid #272727;
+    color: #e63946;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    transition: all 0.3s;
+    cursor: pointer;
+    background: transparent;
+  }
+  .btn-outline:hover {
+    background-color: #e63946;
+    color: #ffffff;
+  }
+
+  .section-title {
+    font-family: "Playfair Display", serif;
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+  @media (min-width: 768px) {
+    .section-title {
+      font-size: 2.5rem;
+    }
+  }
+
+  .section-subtitle {
+    color: #9ca3af;
+    font-size: 1.125rem;
+    margin-bottom: 3rem;
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
