@@ -18,39 +18,43 @@ import ContactForm from "../../components/ContactForm.astro";
   }}
 >
   <WhatsAppButton />
-  <section class="py-20 bg-[#050505]">
+  
+  <!-- Video Background - Subtle overlay for text readability -->
+  <div class="fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <video
+      id="contact-bg-video"
+      class="w-full h-full object-cover"
+      autoplay
+      muted
+      playsinline
+      poster="/images/contact-poster.webp"
+    >
+      <source src="/videos/contact.webm" type="video/webm" />
+    </video>
+    <!-- Subtle dark overlay for text readability -->
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#050505]/40 to-[#050505]" />
+  </div>
+
+  <section class="py-20 relative z-10">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
         <span class="text-[#e63946] text-xs uppercase tracking-widest font-bold mb-3 block">
           İletişim
         </span>
         <h2 class="text-4xl font-display font-bold text-white mb-6">
-          Bizimle İletişime Geçin
+          Harika bir şey yapalım!
         </h2>
         <p class="text-lg text-gray-400 max-w-xl mx-auto">
           Projeniz hakkında konuşmak ister misiniz? Bizimle iletişime geçin.
         </p>
       </div>
+      
       <div class="grid md:grid-cols-2 gap-12">
-        <div class="space-y-8">
-          <div>
-            <h3 class="text-xl font-semibold text-white mb-2">Adres</h3>
-            <p class="text-gray-400">ÇAGLAYAN MAH. BARINAKLAR BLV. BURCU APT. BURCU NO: 39 İÇ KAPI NO: 2 MURATPASA/ ANTALYA</p>
-          </div>
-          <div>
-            <h3 class="text-xl font-semibold text-white mb-2">E-posta</h3>
-            <p class="text-gray-400">cinerjiyapim@gmail.com</p>
-          </div>
-          <div>
-            <h3 class="text-xl font-semibold text-white mb-2">Telefon</h3>
-            <p class="text-gray-400">+90 501 343 23 17</p>
-          </div>
-          <div>
-            <h3 class="text-xl font-semibold text-white mb-2">Çalışma Saatleri</h3>
-            <p class="text-gray-400">Hafta İçi: Sabah 08:30 – Akşam 19:00</p>
-          </div>
-          <div>
-            <h3 class="text-xl font-semibold text-white mb-2">
+        <!-- Address Card -->
+        <div class="space-y-6">
+          <!-- Quick WhatsApp Card (moved to top) -->
+          <div class="rounded-2xl border border-[#272727] bg-[#0a0a0a]/50 backdrop-blur-sm p-6 sm:p-8">
+            <h3 class="text-xl font-semibold text-white mb-4">
               Hızlı WhatsApp
             </h3>
             <a
@@ -64,31 +68,82 @@ import ContactForm from "../../components/ContactForm.astro";
               WhatsApp'ta Mesajlaş
             </a>
           </div>
-          <div class="flex gap-4">
-            <a
-              href="#"
-              class="w-10 h-10 rounded-full bg-[#111111] border border-[#272727] flex items-center justify-center text-gray-400 hover:text-white hover:border-[#e63946] transition-colors"
-            >
-              IG
-            </a>
-            <a
-              href="#"
-              class="w-10 h-10 rounded-full bg-[#111111] border border-[#272727] flex items-center justify-center text-gray-400 hover:text-white hover:border-[#e63946] transition-colors"
-            >
-              IN
-            </a>
-            <a
-              href="#"
-              class="w-10 h-10 rounded-full bg-[#111111] border border-[#272727] flex items-center justify-center text-gray-400 hover:text-white hover:border-[#e63946] transition-colors"
-            >
-              YT
-            </a>
+          
+          <div class="rounded-2xl border border-[#272727] bg-[#0a0a0a]/50 backdrop-blur-sm p-6 sm:p-8">
+            <h3 class="text-xl font-semibold text-white mb-4">Adres</h3>
+            <address class="text-gray-400 not-italic leading-relaxed">
+              ÇAGLAYAN MAH. BARINAKLAR BLV. BURCU APT. BURCU NO: 39 İÇ KAPI NO: 2 MURATPASA/ ANTALYA
+            </address>
+          </div>
+          
+          <div class="rounded-2xl border border-[#272727] bg-[#0a0a0a]/50 backdrop-blur-sm p-6 sm:p-8">
+            <h3 class="text-xl font-semibold text-white mb-4">E-posta</h3>
+            <p class="text-gray-400">cinerjiyapim@gmail.com</p>
+          </div>
+          
+          <div class="rounded-2xl border border-[#272727] bg-[#0a0a0a]/50 backdrop-blur-sm p-6 sm:p-8">
+            <h3 class="text-xl font-semibold text-white mb-4">Telefon</h3>
+            <p class="text-gray-400">+90 501 343 23 17</p>
+          </div>
+          
+          <div class="rounded-2xl border border-[#272727] bg-[#0a0a0a]/50 backdrop-blur-sm p-6 sm:p-8">
+            <h3 class="text-xl font-semibold text-white mb-4">Çalışma Saatleri</h3>
+            <p class="text-gray-400">Hafta İçi: Sabah 08:30 – Akşam 19:00</p>
+          </div>
+          
+          <div class="rounded-2xl border border-[#272727] bg-[#0a0a0a]/50 backdrop-blur-sm p-6 sm:p-8">
+            <div class="flex gap-4">
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-[#111111] border border-[#272727] flex items-center justify-center text-gray-400 hover:text-white hover:border-[#e63946] transition-colors"
+              >
+                IG
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-[#111111] border border-[#272727] flex items-center justify-center text-gray-400 hover:text-white hover:border-[#e63946] transition-colors"
+              >
+                IN
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-[#111111] border border-[#272727] flex items-center justify-center text-gray-400 hover:text-white hover:border-[#e63946] transition-colors"
+              >
+                YT
+              </a>
+            </div>
           </div>
         </div>
-        <div>
+        
+        <!-- Contact Form Card -->
+        <div class="rounded-2xl border border-[#272727] bg-[#0a0a0a]/50 backdrop-blur-sm p-6 sm:p-8 h-full">
           <ContactForm locale="tr" />
         </div>
       </div>
     </div>
   </section>
+
+  <script>
+    // Play video 2 times then pause on last frame
+    (() => {
+      const video = document.getElementById('contact-bg-video');
+      if (!video) return;
+      
+      let playCount = 0;
+      const maxPlays = 2;
+      
+      video.addEventListener('ended', () => {
+        playCount++;
+        if (playCount < maxPlays) {
+          video.currentTime = 0;
+          video.play().catch(() => {}); // Ignore autoplay policy errors
+        } else {
+          // Pause on last frame
+          video.pause();
+          // Keep the last frame visible
+          video.currentTime = video.duration - 0.1;
+        }
+      });
+    })();
+  </script>
 </BaseLayout>
