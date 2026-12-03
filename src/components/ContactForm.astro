@@ -1,0 +1,287 @@
+---
+interface Props {
+  locale: 'en' | 'tr';
+}
+
+const { locale } = Astro.props;
+
+const translations = {
+  en: {
+    title: 'Get a Quote & Information',
+    description: 'Leave your technical inquiry or project details, our team will get back to you shortly.',
+    nameLabel: 'Name / Company *',
+    namePlaceholder: 'e.g. John Smith — Example Productions Ltd.',
+    emailLabel: 'Email Address *',
+    emailPlaceholder: 'contact@company.com',
+    phoneLabel: 'Phone',
+    phonePlaceholder: '+90 5XX XXX XX XX',
+    departmentLabel: 'Relevant Department',
+    departmentOptions: [
+      { value: 'film-production', label: 'Film Production (Cinema, Series, Documentary, Commercial, Promo)' },
+      { value: 'talent-management', label: 'Talent Management' },
+      { value: 'casting', label: 'Casting' },
+      { value: 'organization', label: 'Organization / Event Management' },
+      { value: 'general', label: 'General Inquiry / Other' },
+    ],
+    messageLabel: 'Message / Project Details *',
+    messagePlaceholder: 'Project type, scope, timeline, budget or technical details...',
+    sending: 'Sending...',
+    submit: 'Send Request',
+    success: 'Your request has been received. We will contact you as soon as possible.',
+    error: 'An error occurred during submission. Please try again or email us directly at cinerjiyapim@gmail.com.',
+  },
+  tr: {
+    title: 'Teklif ve Bilgi Formu',
+    description: 'Teknik talebinizi veya proje ihtiyacınızı bırakın, ekibimiz en kısa sürede dönüş yapsın.',
+    nameLabel: 'Ad Soyad / Firma *',
+    namePlaceholder: 'Örn. Mehmet Yılmaz — Örnek Yapım A.Ş.',
+    emailLabel: 'E-posta Adresi *',
+    emailPlaceholder: 'ornek@firma.com',
+    phoneLabel: 'Telefon',
+    phonePlaceholder: '+90 5XX XXX XX XX',
+    departmentLabel: 'İlgili Birim',
+    departmentOptions: [
+      { value: 'film-production', label: 'Film Prodüksiyon (Sinema, Dizi, Belgesel, Reklam, Tanıtım)' },
+      { value: 'talent-management', label: 'Menajerlik / Oyuncu Yönetimi' },
+      { value: 'casting', label: 'Cast / Oyuncu Seçimi' },
+      { value: 'organization', label: 'Organizasyon / Etkinlik Yönetimi' },
+      { value: 'general', label: 'Genel Bilgi / Diğer' },
+    ],
+    messageLabel: 'Mesajınız / Teknik Detaylar *',
+    messagePlaceholder: 'Proje tipi, kapsam, zaman çizelgesi, bütçe veya teknik detayları yazabilirsiniz...',
+    sending: 'Gönderiliyor...',
+    submit: 'Talebi Gönder',
+    success: 'Talebiniz alındı. En kısa sürede sizinle iletişime geçeceğiz.',
+    error: 'Gönderim sırasında bir sorun oluştu. Dilerseniz doğrudan cinerjiyapim@gmail.com adresine e-posta gönderebilirsiniz.',
+  },
+};
+
+const t = translations[locale];
+const formEndpoint = 'https://formspree.io/f/xzernkkk';
+---
+
+<section class="rounded-2xl border border-[#272727] bg-[#0a0a0a]/70 p-6 sm:p-8">
+  <h2 class="text-xl font-bold text-white">{t.title}</h2>
+  <p class="mt-1.5 text-sm text-gray-400">{t.description}</p>
+  
+  <form 
+    id="cinerji-contact-form" 
+    data-endpoint={formEndpoint} 
+    data-lang={locale}
+    data-sending={t.sending}
+    data-submit={t.submit}
+    data-success={t.success}
+    data-error={t.error}
+    class="mt-6 space-y-5"
+    novalidate
+  >
+    <!-- Honeypot field for spam protection -->
+    <input type="hidden" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+    <!-- Locale for Formspree -->
+    <input type="hidden" name="locale" value={locale} />
+    <div>
+      <label for="contact-name" class="block text-sm font-medium text-gray-300">{t.nameLabel}</label>
+      <input 
+        id="contact-name" 
+        name="name" 
+        type="text" 
+        required 
+        aria-required="true"
+        placeholder={t.namePlaceholder} 
+        class="mt-1.5 w-full rounded-lg border border-[#272727] bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:border-[#e63946] focus:outline-none focus:ring-2 focus:ring-[#e63946]/20 transition-all" 
+      />
+    </div>
+    
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="contact-email" class="block text-sm font-medium text-gray-300">{t.emailLabel}</label>
+        <input 
+          id="contact-email" 
+          name="email" 
+          type="email" 
+          required 
+          aria-required="true"
+          placeholder={t.emailPlaceholder} 
+          class="mt-1.5 w-full rounded-lg border border-[#272727] bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:border-[#e63946] focus:outline-none focus:ring-2 focus:ring-[#e63946]/20 transition-all" 
+        />
+      </div>
+      <div>
+        <label for="contact-phone" class="block text-sm font-medium text-gray-300">{t.phoneLabel}</label>
+        <input 
+          id="contact-phone" 
+          name="phone" 
+          type="tel" 
+          dir="ltr"
+          placeholder={t.phonePlaceholder} 
+          class="mt-1.5 w-full rounded-lg border border-[#272727] bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:border-[#e63946] focus:outline-none focus:ring-2 focus:ring-[#e63946]/20 transition-all" 
+        />
+      </div>
+    </div>
+    
+    <div>
+      <label for="contact-department" class="block text-sm font-medium text-gray-300">{t.departmentLabel}</label>
+      <select 
+        id="contact-department" 
+        name="department" 
+        class="mt-1.5 w-full rounded-lg border border-[#272727] bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#e63946] focus:outline-none focus:ring-2 focus:ring-[#e63946]/20 transition-all"
+      >
+        {t.departmentOptions.map(opt => (
+          <option value={opt.value}>{opt.label}</option>
+        ))}
+      </select>
+    </div>
+    
+    <div>
+      <label for="contact-message" class="block text-sm font-medium text-gray-300">{t.messageLabel}</label>
+      <textarea 
+        id="contact-message" 
+        name="message" 
+        rows="5" 
+        required 
+        aria-required="true"
+        placeholder={t.messagePlaceholder} 
+        class="mt-1.5 w-full rounded-lg border border-[#272727] bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:border-[#e63946] focus:outline-none focus:ring-2 focus:ring-[#e63946]/20 transition-all resize-none" 
+      ></textarea>
+    </div>
+    
+    <div 
+      id="contact-status" 
+      role="status" 
+      aria-live="polite" 
+      class="hidden rounded-lg border px-4 py-3 text-sm"
+    ></div>
+    
+    <button 
+      type="submit" 
+      id="contact-submit-btn" 
+      class="inline-flex items-center justify-center w-full rounded-lg bg-[#e63946] px-6 py-3 text-sm font-semibold text-[#050505] transition hover:bg-[#d62828] disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {t.submit}
+    </button>
+  </form>
+</section>
+
+<script>
+  // Contact Form AJAX Handler
+  (() => {
+    const form = document.getElementById('cinerji-contact-form');
+    if (!form) return;
+
+    const submitBtn = document.getElementById('contact-submit-btn');
+    const statusDiv = document.getElementById('contact-status');
+    const endpoint = form.dataset.endpoint;
+    const sendingText = form.dataset.sending;
+    const submitText = form.dataset.submit;
+    const successText = form.dataset.success;
+    const errorText = form.dataset.error;
+    const lang = form.dataset.lang;
+
+    let isSubmitting = false;
+
+    function showStatus(message: string, type: 'success' | 'error') {
+      statusDiv.textContent = message;
+      statusDiv.className = `rounded-lg border px-4 py-3 text-sm ${
+        type === 'success'
+          ? 'bg-green-900/30 border-green-500/50 text-green-300'
+          : 'bg-red-900/30 border-red-500/50 text-red-300'
+      }`;
+      statusDiv.classList.remove('hidden');
+      
+      // Scroll to status message
+      statusDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function hideStatus() {
+      statusDiv.classList.add('hidden');
+      statusDiv.textContent = '';
+    }
+
+    function setSubmitting(submitting: boolean) {
+      isSubmitting = submitting;
+      if (submitBtn) {
+        submitBtn.disabled = submitting;
+        submitBtn.textContent = submitting ? sendingText : submitText;
+      }
+    }
+
+    function validateForm(formData: FormData): string[] {
+      const errors: string[] = [];
+      const name = formData.get('name')?.toString().trim() || '';
+      const email = formData.get('email')?.toString().trim() || '';
+      const message = formData.get('message')?.toString().trim() || '';
+
+      if (!name) {
+        errors.push(lang === 'tr' ? 'Ad Soyad / Firma alanı zorunludur.' : 'Name / Company field is required.');
+      }
+      if (!email) {
+        errors.push(lang === 'tr' ? 'E-posta adresi zorunludur.' : 'Email address is required.');
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errors.push(lang === 'tr' ? 'Geçerli bir e-posta adresi giriniz.' : 'Please enter a valid email address.');
+      }
+      if (!message) {
+        errors.push(lang === 'tr' ? 'Mesaj alanı zorunludur.' : 'Message field is required.');
+      }
+      return errors;
+    }
+
+    async function handleSubmit(event: Event) {
+      event.preventDefault();
+      
+      if (isSubmitting) return;
+
+      const formData = new FormData(form);
+      const errors = validateForm(formData);
+
+      if (errors.length > 0) {
+        showStatus(errors.join(' '), 'error');
+        return;
+      }
+
+      hideStatus();
+      setSubmitting(true);
+
+      try {
+        // Prepare data for Formspree (JSON format)
+        const data: Record<string, string> = {};
+        formData.forEach((value, key) => {
+          if (key !== '_gotcha') { // Don't send honeypot to JSON
+            data[key] = value.toString();
+          }
+        });
+
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify(data),
+        });
+
+        if (response.ok) {
+          showStatus(successText, 'success');
+          form.reset();
+          
+          // Optionally track conversion
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'form_submit', {
+              event_category: 'contact',
+              event_label: lang,
+            });
+          }
+        } else {
+          const errorData = await response.json().catch(() => ({}));
+          const errorMessage = errorData.error || errorText;
+          showStatus(errorMessage, 'error');
+        }
+      } catch (err) {
+        console.error('Form submission error:', err);
+        showStatus(errorText, 'error');
+      } finally {
+        setSubmitting(false);
+      }
+    }
+
+    form.addEventListener('submit', handleSubmit);
+  })();
+</script>
