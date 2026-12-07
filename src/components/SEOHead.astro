@@ -80,6 +80,32 @@ function getAlternateUrl(path: string, targetLocale: 'tr' | 'en'): string {
 const alternateTr = locale === 'tr' ? url : getAlternateUrl(pathname, 'tr');
 const alternateEn = locale === 'en' ? url : getAlternateUrl(pathname, 'en');
 
+// Schema.org Organization - Generate JSON-LD in frontmatter for proper rendering
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  'name': 'Cinerji Yapım',
+  'url': baseUrl,
+  'logo': `${baseUrl}/images/logo.svg`,
+  'sameAs': [
+    'https://www.instagram.com/cinerjiyapim',
+    'https://www.linkedin.com/company/cinerjiyapim',
+    'https://www.youtube.com/cinerjiyapim',
+  ],
+  'contactPoint': {
+    '@type': 'ContactPoint',
+    'telephone': '+90-501-343-23-17',
+    'contactType': 'customer service',
+    'availableLanguage': ['Turkish', 'English'],
+  },
+  'address': {
+    '@type': 'PostalAddress',
+    'streetAddress': 'ÇAGLAYAN MAH. BARINAKLAR BLV. BURCU APT. BURCU NO: 39 İÇ KAPI NO: 2',
+    'addressLocality': 'MURATPASA',
+    'addressCountry': 'TR',
+  },
+};
+
 // Schema.org LocalBusiness - Updated with correct Antalya address
 const localBusinessSchema = {
   '@context': 'https://schema.org',
@@ -113,6 +139,11 @@ const breadcrumbSchema = breadcrumbs ? {
     'item': `${baseUrl}${b.url}`,
   })),
 } : null;
+
+// Pre-stringify JSON-LD schemas for proper rendering in template
+const organizationJsonLd = JSON.stringify(organizationSchema);
+const localBusinessJsonLd = JSON.stringify(localBusinessSchema);
+const breadcrumbJsonLd = breadcrumbSchema ? JSON.stringify(breadcrumbSchema) : null;
 ---
 
 <title>{title}</title>
@@ -137,41 +168,10 @@ const breadcrumbSchema = breadcrumbs ? {
 <meta name="twitter:description" content={description} />
 {image && <meta name="twitter:image" content={`${baseUrl}${image}`} />}
 
-<script type="application/ld+json">
-  {JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    'name': 'Cinerji Yapım',
-    'url': baseUrl,
-    'logo': `${baseUrl}/images/logo.svg`,
-    'sameAs': [
-      'https://www.instagram.com/cinerjiyapim',
-      'https://www.linkedin.com/company/cinerjiyapim',
-      'https://www.youtube.com/cinerjiyapim',
-    ],
-    'contactPoint': {
-      '@type': 'ContactPoint',
-      'telephone': '+90-501-343-23-17',
-      'contactType': 'customer service',
-      'availableLanguage': ['Turkish', 'English'],
-    },
-    'address': {
-      '@type': 'PostalAddress',
-      'streetAddress': 'ÇAGLAYAN MAH. BARINAKLAR BLV. BURCU APT. BURCU NO: 39 İÇ KAPI NO: 2',
-      'addressLocality': 'MURATPASA',
-      'addressCountry': 'TR',
-    },
-  })}
-</script>
+<script type="application/ld+json" set:html={organizationJsonLd} />
 
-{localBusinessSchema && (
-  <script type="application/ld+json">
-    {JSON.stringify(localBusinessSchema)}
-  </script>
-)}
+<script type="application/ld+json" set:html={localBusinessJsonLd} />
 
-{breadcrumbSchema && (
-  <script type="application/ld+json">
-    {JSON.stringify(breadcrumbSchema)}
-  </script>
+{breadcrumbJsonLd && (
+  <script type="application/ld+json" set:html={breadcrumbJsonLd} />
 )}
